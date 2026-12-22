@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin | Sahkar</title>
+<style>
+:root{--bg:#F1F3F7;--sf:#fff;--ink:#121A2B;--mut:#505B72;--ln:#D3D8E2;--navy:#0E1630;--gold:#E2B54A;--brass:#9A6F12;--bad:#B3261E;--ok:#1B8A4B}
+@media (prefers-color-scheme:dark){:root{--bg:#0A0F1F;--sf:#121A33;--ink:#E9ECF4;--mut:#9AA6C2;--ln:#222D4D;--navy:#060A16;--brass:#E2B54A;--bad:#FF8A80;--ok:#5BD08A}}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1150px;margin:0 auto;padding:0 18px}
+header{background:var(--navy);color:#EEF0F4}header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:12px;padding-bottom:12px}
+header b{font-size:20px}.chip{background:rgba(255,255,255,.1);border-radius:20px;padding:4px 12px;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
+nav button{padding:8px 14px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:20px;font:inherit;font-size:14.5px;cursor:pointer}
+nav button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:21px}h3{margin:18px 0 8px;font-size:17px}
+label{display:grid;gap:4px;font-weight:600;font-size:14px;margin-bottom:12px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:9px;width:100%}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.btn{display:inline-block;padding:10px 18px;border:0;border-radius:6px;font:600 15px system-ui,sans-serif;cursor:pointer;background:var(--navy);color:#fff;text-decoration:none}
+.btn.g{background:var(--gold);color:#1A1405}.btn.r{background:var(--bad);color:#fff}.btn.s{padding:5px 11px;font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--ln);text-align:left;font-size:14.5px;vertical-align:middle}th{color:var(--mut);font-size:13px}
+.sc{overflow-x:auto}.thumb{width:48px;height:48px;object-fit:contain;background:#E9E9EC;border-radius:6px}
+.note{color:var(--mut);font-size:13.5px}.msg{min-height:1.4em;font-weight:600}.ok{color:var(--ok)}.bad{color:var(--bad)}
+dialog{border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--ink);padding:22px;width:min(560px,94vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(5,8,20,.6)}
+#login,#setup{max-width:400px;margin:50px auto}.dl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin:6px 0 12px}.dl label{margin:0}.dl input{padding:6px}.mini{font-size:13px;font-weight:500;display:inline-flex;gap:4px;align-items:center;margin:0 8px 0 0}.mini input{width:auto}.box2{background:var(--bg);border:1px solid var(--gold);border-radius:8px;padding:12px;margin-bottom:12px}.steps2{list-style:none;padding:0;margin:0;counter-reset:q}.steps2>li{counter-increment:q;position:relative;padding:0 0 16px 40px}.steps2>li::before{content:counter(q);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:700}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:var(--bg);border:1px solid var(--ln)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}.kpi div{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:10px 12px}.kpi b{display:block;font-size:20px}
+</style>
+</head>
+<body>
+<div id="setup" class="card" hidden>
+  <h2>Pehli baar setup</h2><p class="note">Apna admin account banayein. Yeh sirf ek baar karna hai. Isse aap site ke owner bante ho.</p>
+  <label>Username (kam se kam 3 akshar)<input id="su_user" autocomplete="username" value="admin"></label>
+  <label>Password (kam se kam 8 akshar)<input id="su_pw" type="password" autocomplete="new-password"></label>
+  <label>Password dobara likhein<input id="su_pw2" type="password" autocomplete="new-password"></label>
+  <button class="btn g" id="su_btn" type="button">Account banayein</button><p class="msg bad" id="su_msg" role="alert"></p>
+</div>
+<div id="login" class="card" hidden>
+  <h2>Sahkar admin login</h2>
+  <label>Username<input id="lu" autocomplete="username"></label>
+  <label>Password<input id="lp" type="password" autocomplete="current-password"></label>
+  <div id="lcw" class="box2" hidden><b>Authenticator code chahiye</b><p class="note" style="margin:4px 0 8px">Aapne 2-step login chalu kiya hua hai. Phone ki authenticator app kholkar 6 digit ka code likhein.</p>
+    <label style="margin:0">6 digit code<input id="lc" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label></div>
+  <button class="btn g" id="lb" type="button">Login</button><p class="msg bad" id="lm" role="alert"></p>
+  <p class="note">Code sirf tab poocha jaata hai jab aap Account tab mein 2-step khud chalu karte ho. Warna sirf username aur password.</p>
+</div>
+
+<div id="app" hidden>
+<header><div class="w"><b>Sahkar admin</b><span class="chip" id="gr">Gold: …</span><span><span class="chip" id="me"></span> <a href="/" target="_blank" style="color:#B5BFDA">View site</a> &nbsp; <button class="btn s" id="lo" type="button">Logout</button></span></div></header>
+<div class="w"><nav id="nav"></nav>
+
+<section id="t-dash"><div class="card"><h2>Dashboard</h2><div class="kpi" id="dk"></div></div>
+<div class="row" style="align-items:start;gap:16px;margin-bottom:16px"><div class="card" style="margin:0"><h3 style="margin-top:0">Pichle 7 din (order value)</h3><div id="dchart"></div></div><div class="card" style="margin:0"><h3 style="margin-top:0">Taaza orders</h3><div id="drec"></div></div></div>
+<div class="card"><h3 style="margin-top:0">Naye messages aur requests</h3><div id="dmsg"></div></div></section>
+
+<section id="t-orders" hidden><div class="card"><h2>Orders</h2><p class="note">Customer jab Order dabata hai yahan aata hai. "Confirmed" karne par stock ghatta hai (agar stock ginti on hai). Har order ka Quote aur Invoice PDF download kar sakte ho.</p>
+ <div class="row"><label>Status<select id="of_s"><option value="all">Sab</option><option>new</option><option>confirmed</option><option>dispatched</option><option>delivered</option><option>cancelled</option></select></label><label>Search (naam, mobile, product, ID)<input id="of_q"></label><label>From<input id="of_f" type="date"></label><label>To<input id="of_t" type="date"></label></div>
+ <div class="dl" data-r="orders" data-f="of_f" data-to="of_t"></div>
+ <div class="sc"><table><thead><tr><th>Time / ID</th><th>Product</th><th>Qty</th><th>Total</th><th>Payment</th><th>Customer</th><th>Status</th><th>Documents (PDF)</th></tr></thead><tbody id="ob"></tbody></table></div></div></section>
+
+<section id="t-products" hidden><div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><h2 style="margin:0">Products</h2><button class="btn g" id="addp" type="button">+ Add product</button></div>
+ <p class="note">Jo badlenge wo turant site par dikhega. Stock ginti on karne par har product ka maal ginta rehta hai.</p>
+ <div class="sc"><table><thead><tr><th></th><th>Name</th><th>Weight</th><th>Purity</th><th>Price (incl. GST)</th><th>Stock</th><th></th></tr></thead><tbody id="pb"></tbody></table></div></div></section>
+
+<section id="t-sell" hidden><div class="card"><h2>Sell-to-us requests</h2><div class="dl" data-r="sell"></div><p class="note">Customers ne apna maal bechne ke liye bheja. Photo sirf yahan dikhti hai.</p>
+ <div class="sc"><table><thead><tr><th>Time</th><th>Maal</th><th>Customer</th><th>Photo</th><th>Note</th><th>Status</th></tr></thead><tbody id="sb2"></tbody></table></div></div></section>
+
+<section id="t-alerts" hidden><div class="card"><h2>Rate alerts</h2><p class="note">Jab rate target par pahunchta hai, status "triggered" ho jaata hai aur aapko Telegram par message aata hai. Customer ko WhatsApp se aap batayein.</p>
+ <div class="sc"><table><thead><tr><th>Time</th><th>Metal</th><th>Target</th><th>Customer</th><th>Status</th></tr></thead><tbody id="ab"></tbody></table></div></div></section>
+
+<section id="t-dealers" hidden><div class="card"><h2>Dealers (alag premium)</h2><p class="note">Dealer apna code site par "Dealer login" mein daalta hai aur use aapka diya hua kam premium wala rate dikhta hai.</p>
+ <h3>Dealer applications (site se aayi)</h3><div class="sc"><table><thead><tr><th>Time</th><th>Applicant</th><th>Mobile</th><th>City / GSTIN</th><th>Note</th><th>Status</th><th></th></tr></thead><tbody id="dapp"></tbody></table></div>
+ <h3>Naya dealer khud banayein</h3><div class="row"><label>Naam<input id="d_name"></label><label>Phone<input id="d_phone"></label><label>Gold premium ₹/10 g<input id="d_g" type="number" step="any" value="0"></label><label>Silver premium ₹/kg<input id="d_s" type="number" step="any" value="0"></label><label>Platinum premium ₹/10 g<input id="d_p" type="number" step="any" value="0"></label></div>
+ <button class="btn g" id="d_add" type="button">Add dealer</button> <span class="msg" id="d_m"></span>
+ <div class="sc" style="margin-top:14px"><table><thead><tr><th>Dealer</th><th>Code</th><th>Gold</th><th>Silver</th><th>Platinum</th><th></th></tr></thead><tbody id="db2"></tbody></table></div></div></section>
+
+<section id="t-rates" hidden><div class="card"><h2>Rates and margin</h2>
+ <label>Rate mode<select id="rmode"><option value="auto">Auto: live international rate</option><option value="manual">Manual: main khud rate likhunga</option></select></label>
+ <h3>Retail margin (rupaye)</h3><div class="row"><label>Gold premium ₹/10 g<input id="pg" type="number" step="any"></label><label>Silver premium ₹/kg<input id="ps" type="number" step="any"></label><label>Platinum premium ₹/10 g<input id="pp" type="number" step="any"></label></div>
+ <div class="row"><label>Gold buy spread ₹/10 g<input id="bg" type="number" step="any"></label><label>Silver buy spread ₹/kg<input id="bs" type="number" step="any"></label><label>Platinum buy spread ₹/10 g<input id="bp" type="number" step="any"></label></div>
+ <h3>Import duty (0.15 = 15%)</h3><div class="row"><label>Gold<input id="dg" type="number" step="0.001"></label><label>Silver<input id="ds" type="number" step="0.001"></label><label>Platinum<input id="dp" type="number" step="0.001"></label></div>
+ <h3>Manual rate (sirf Manual mode mein)</h3><div class="row"><label>Gold 999 ₹/10 g<input id="mg" type="number" step="any"></label><label>Silver 999 ₹/kg<input id="ms" type="number" step="any"></label><label>Platinum 999 ₹/10 g<input id="mp" type="number" step="any"></label></div>
+ <button class="btn g" id="sr" type="button">Save rates</button> <span class="msg" id="rm" role="status"></span></div></section>
+
+<section id="t-formula" hidden><div class="card"><h2>Price formula (apna hisaab)</h2>
+ <p class="note">Rate seedha live nahi jaata. Pehle live rate import duty ke saath banta hai, phir <b>Rates & margin</b> wala flat margin judta hai, phir neeche ke charges. Commission, stamp duty, handling, packaging jo bhi lagana ho, yahan likhein. Sabse neeche Preview mein dikhega ki rate kaise bana.</p>
+ <div class="sc"><table><thead><tr><th>Charge ka naam</th><th>Kaise lagega</th><th>Value</th><th>Metal (G S P)</th><th>Kab</th><th>Product</th><th>Option</th><th></th></tr></thead><tbody id="fb"></tbody></table></div>
+ <button class="btn s" id="f_addc" type="button">+ Charge jodein</button>
+ <p class="note" style="margin-top:10px"><b>Kab:</b> "Bechte waqt" = customer ko dete waqt rate mein judta hai. "Kharidte waqt" = customer se lete waqt rate se ghatta hai. "Dono" = dono taraf. <b>Per piece</b> charge (jaise packaging ₹50) product ke price mein judta hai.</p>
+ <h3>Customer humein bechta hai (Sell to us)</h3><p class="note">Yahan tay hota hai ki aap customer se kitna sasta kharidoge. Margin % live rate se kam kar deta hai. Melting loss purane zewar ya scrap par lagta hai (coin/bar jo humne diya uspar nahi).</p>
+ <div class="row"><label>Gold buy-back margin %<input id="bb_gold_m" type="number" step="0.01" min="0"></label><label>Gold melting loss %<input id="bb_gold_l" type="number" step="0.01" min="0"></label><label>Silver buy-back margin %<input id="bb_silver_m" type="number" step="0.01" min="0"></label><label>Silver melting loss %<input id="bb_silver_l" type="number" step="0.01" min="0"></label>
+ <label>Platinum buy-back margin %<input id="bb_platinum_m" type="number" step="0.01" min="0"></label><label>Platinum melting loss %<input id="bb_platinum_l" type="number" step="0.01" min="0"></label><label>Testing fee ₹ (har sauda par)<input id="bb_fee" type="number" step="any" min="0"></label>
+ <label>Price round karna<select id="f_round"><option value="1">₹1</option><option value="5">₹5</option><option value="10">₹10</option><option value="50">₹50</option><option value="100">₹100</option></select></label></div>
+ <button class="btn g" id="f_save" type="button">Save formula</button> <span class="msg" id="f_m" role="status"></span></div>
+ <div class="card"><h2>Preview</h2><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><label style="min-width:260px;margin:0">Product ka price bhi dekhein<select id="pv_p"></select></label><button class="btn" id="pv_go" type="button">Preview dikhayein</button></div><div id="pv_out" style="margin-top:14px"></div></div></section>
+
+<section id="t-states" hidden><div class="card"><h2>State-wise rate</h2><p class="note">Har state ke liye gold par ₹/10 g aur silver par ₹/kg ka + ya − farak. 0 = sab jagah wahi rate. Jo state yahan badlega, site par us state ka rate turant alag dikhega.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><input id="allv" type="number" step="any" placeholder="Gold: sab par ek value" style="max-width:210px"><button class="btn s" id="alla" type="button">Gold sab par</button><input id="allsv" type="number" step="any" placeholder="Silver: sab par ek value" style="max-width:210px"><button class="btn s" id="allb" type="button">Silver sab par</button></div>
+ <div class="sc"><table><thead><tr><th>State / UT</th><th>Gold adj ₹/10 g</th><th>Silver adj ₹/kg</th><th>Gold 24K / 10 g</th><th>Silver / kg</th></tr></thead><tbody id="stb"></tbody></table></div>
+ <p><button class="btn g" id="ss" type="button">Save states</button> <span class="msg" id="sm"></span></p></div></section>
+
+<section id="t-register" hidden><div class="card"><h2>Daily trading register</h2><div class="dl" data-r="register"></div>
+ <div class="row"><label>Date<input id="r_date" type="date"></label><label>Type<select id="r_type"><option value="buy">Kharida (customer se)</option><option value="sell">Becha</option></select></label><label>Metal<select id="r_metal"><option>gold</option><option>silver</option><option>platinum</option></select></label>
+ <label>Purity<input id="r_pur" placeholder="999"></label><label>Gram<input id="r_g" type="number" step="any"></label><label>Rate ₹/gram<input id="r_rate" type="number" step="any"></label><label>Party<input id="r_party"></label><label>Note<input id="r_note"></label></div>
+ <button class="btn g" id="r_add" type="button">Add entry</button> <span class="msg" id="r_m"></span>
+ <h3>Is din ka hisaab</h3><div class="kpi" id="r_sum"></div>
+ <div class="sc"><table><thead><tr><th>Time</th><th>Type</th><th>Metal</th><th>Gram</th><th>Rate</th><th>Value</th><th>Party</th><th></th></tr></thead><tbody id="rb"></tbody></table></div>
+ <h3>Stock position (saare entries se)</h3><div class="kpi" id="r_stock"></div></div></section>
+
+<section id="t-ledger" hidden><div class="card"><h2>Kharcha aur udhaar</h2><div class="dl" data-r="ledger"></div>
+ <div class="row"><label>Date<input id="l_date" type="date"></label><label>Type<select id="l_type"><option value="expense">Kharcha</option><option value="udhaar_diya">Udhaar diya</option><option value="vasooli">Vasooli (paisa wapas mila)</option><option value="udhaar_liya">Udhaar liya</option><option value="chukaya">Chukaya (paisa wapas diya)</option></select></label><label>Party / category<input id="l_party"></label><label>Amount ₹<input id="l_amt" type="number" step="any"></label><label>Note<input id="l_note"></label></div>
+ <button class="btn g" id="l_add" type="button">Add</button> <span class="msg" id="l_m"></span>
+ <h3>Party-wise balance</h3><div class="sc"><table><thead><tr><th>Party</th><th>Aapko milna hai</th><th>Aapko dena hai</th></tr></thead><tbody id="lbal"></tbody></table></div>
+ <h3>Is mahine ka kharcha: <span id="lexp">₹ 0</span></h3>
+ <div class="sc"><table><thead><tr><th>Date</th><th>Type</th><th>Party</th><th>Amount</th><th>Note</th><th></th></tr></thead><tbody id="lb2"></tbody></table></div></div></section>
+
+<section id="t-card" hidden><div class="card"><h2>Daily rate card</h2><p class="note">Aaj ke rate ka poster banta hai. PNG download karke WhatsApp status ya group mein bhejein.</p>
+ <label style="max-width:260px">State<select id="c_state"></select></label>
+ <button class="btn g" id="c_make" type="button">Poster banayein</button> <button class="btn" id="c_dl" type="button">PNG download</button> <button class="btn" id="c_txt" type="button">WhatsApp text copy</button> <span class="msg" id="c_m"></span>
+ <div style="margin-top:14px"><img id="c_img" alt="" style="max-width:340px;width:100%;border-radius:10px;display:none"></div></div></section>
+
+<section id="t-messages" hidden><div class="card"><h2>Messages (Contact page se)</h2><div class="sc"><table><thead><tr><th>Time</th><th>Naam</th><th>Mobile / email</th><th>Message</th><th>Status</th></tr></thead><tbody id="mb"></tbody></table></div></div></section>
+<section id="t-customers" hidden><div class="card"><h2>Customers</h2><p class="note">Orders se bani list (cancelled orders ko chhodkar).</p><div class="dl" data-r="customers"></div><div class="sc"><table><thead><tr><th>Naam</th><th>Mobile</th><th>City</th><th>Orders</th><th>Total</th><th>Last order</th></tr></thead><tbody id="cub"></tbody></table></div></div></section>
+<section id="t-settings" hidden><div class="card"><h2>Business settings</h2>
+ <div class="row"><label>Business name<input id="s_name"></label><label>Tagline<input id="s_tagline"></label><label>WhatsApp (91 ke saath)<input id="s_whatsapp" inputmode="numeric"></label><label>Phone<input id="s_phoneShow"></label><label>Email<input id="s_email"></label><label>GSTIN<input id="s_gstin"></label><label>CIN<input id="s_cin"></label><label>Timing<input id="s_hours"></label><label>GST rate (0.03)<input id="s_gstRate" type="number" step="0.001"></label></div>
+ <label>Address<input id="s_address"></label><label>Announcement banner<input id="s_banner"></label>
+ <div class="row"><label>Aapka state (invoice mein CGST/SGST ke liye)<select id="s_businessState"></select></label><label>Quote kitne minute valid<input id="s_quoteValid" type="number" min="1"></label><label>PAN zaroori hai (₹ se upar)<input id="s_panAbove" type="number" min="0"></label><label>Founded year (khali chhod sakte ho)<input id="s_founded"></label></div>
+ <label>About us (apni kahani, kai paragraph likh sakte ho)<textarea id="s_about" rows="5"></textarea></label><label>Mission (ek line)<input id="s_mission"></label>
+ <div class="row"><label>Instagram link<input id="s_instagram"></label><label>Facebook link<input id="s_facebook"></label><label>YouTube link<input id="s_youtube"></label><label>Google Maps link<input id="s_mapsUrl"></label></div>
+ <label>Bank details (invoice par chhapega)<textarea id="s_bank" rows="3"></textarea></label><label>Invoice terms (khali = default)<textarea id="s_terms" rows="3"></textarea></label>
+ <button class="btn g" id="sset" type="button">Save settings</button> <span class="msg" id="setm"></span>
+ <h3>Phone par alerts (Telegram)</h3><p class="note">Telegram mein @BotFather se bot banayein, uska token yahan daalein. Apne bot ko message bhejkar chat ID nikaalein (@userinfobot se). Phir naya order, sell request aur rate alert aapke phone par aayega.</p>
+ <div class="row"><label>Bot token<input id="n_tok" placeholder="(save hai)" autocomplete="off"></label><label>Chat ID<input id="n_chat"></label></div>
+ <button class="btn g" id="n_save" type="button">Save</button> <button class="btn" id="n_test" type="button">Test message</button> <span class="msg" id="n_m"></span></div></section>
+
+<section id="t-staff" hidden><div class="card"><h2>Staff logins</h2><p class="note">Owner: sab kuch. Manager: products, rates, dealers, register, ledger, orders. Staff: sirf orders, sell requests aur alerts.</p>
+ <div class="row"><label>Username<input id="u_name"></label><label>Password (8+)<input id="u_pw" type="password" autocomplete="new-password"></label><label>Role<select id="u_role"><option>staff</option><option>manager</option><option>owner</option></select></label></div>
+ <button class="btn g" id="u_add" type="button">Add user</button> <span class="msg" id="u_m"></span>
+ <div class="sc" style="margin-top:12px"><table><thead><tr><th>User</th><th>Role</th><th>2-step</th><th></th></tr></thead><tbody id="ub"></tbody></table></div></div>
+ <div class="card"><h2>Backup</h2><p class="note">Server roz apne aap backup rakhta hai (14 din). Yahan se apne computer par bhi copy kar sakte ho.</p><a class="btn" href="/api/admin/backup">Backup download</a></div>
+ <div class="card"><h2>Activity log</h2><div class="sc"><table><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Detail</th></tr></thead><tbody id="aub"></tbody></table></div></div></section>
+
+<section id="t-account" hidden><div class="card" style="max-width:480px"><h2>Account</h2>
+ <label>Current password<input id="a_cur" type="password" autocomplete="current-password"></label><label>New password (8+)<input id="a_new" type="password" autocomplete="new-password"></label>
+ <button class="btn g" id="apw" type="button">Change password</button> <span class="msg" id="am"></span></div>
+ <div class="card" style="max-width:480px"><h2>2-step verification</h2><p class="note" id="tf_s"></p><div id="tf_box"></div><span class="msg" id="tf_m"></span></div></section>
+</div></div>
+
+<dialog id="pd"><form id="pf"><h2 id="pdt">Add product</h2>
+ <label>Name<input id="f_name" required maxlength="80"></label>
+ <div class="row"><label>Metal<select id="f_metal"><option>gold</option><option>silver</option><option>platinum</option></select></label><label>Type<select id="f_type"><option>bar</option><option>coin</option></select></label><label>Weight (gram)<input id="f_weight" type="number" step="any" min="0.01" required></label><label>Purity<input id="f_purity" type="number" min="1" max="1000" required></label><label>Making ₹<input id="f_making" type="number" step="any" min="0" value="0"></label><label>Sort<input id="f_sort" type="number" min="0" value="100"></label></div>
+ <div class="row"><label>Price mode<select id="f_priceMode"><option value="auto">Auto (live)</option><option value="fixed">Fixed</option></select></label><label>Fixed price ₹ (GST se pehle)<input id="f_fixedPrice" type="number" step="any" min="0" value="0"></label><label>Stock (nos.)<input id="f_stock" type="number" min="0" value="0"></label><label>Kam stock alert<input id="f_lowStock" type="number" min="0" value="5"></label></div>
+ <label>Description<textarea id="f_desc" rows="2" maxlength="300"></textarea></label>
+ <label>Photos (max 4 · JPG, PNG, WEBP · har photo 3 MB tak)<input id="f_images" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><div id="f_prev" style="margin-bottom:10px"></div>
+ <label>Detail description (product page par dikhega)<textarea id="f_details" rows="3" maxlength="1200"></textarea></label>
+ <div class="row"><label><span><input type="checkbox" id="f_trackStock" style="width:auto"> Stock ginti on</span></label><label><span><input type="checkbox" id="f_inStock" style="width:auto"> In stock</span></label><label><span><input type="checkbox" id="f_featured" style="width:auto"> Featured</span></label><label><span><input type="checkbox" id="f_visible" style="width:auto"> Site par dikhao</span></label></div>
+ 
+ <div style="display:flex;gap:10px"><button class="btn g" type="submit">Save</button><button class="btn" type="button" id="pc">Cancel</button></div><p class="msg bad" id="pm" role="alert"></p></form></dialog>
+
+<script>
+const $=id=>document.getElementById(id),H={'X-Requested-With':'sahkar'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IN=n=>Math.round(n).toLocaleString('en-IN'),dt=t=>new Date(t).toLocaleString('en-IN',{dateStyle:'short',timeStyle:'short'}),day=t=>new Date(t+19800000).toISOString().slice(0,10);
+let D=null,R=null,editing=null;
+async function api(u,o={}){o.headers=Object.assign({},H,o.headers||{});o.credentials='same-origin';const r=await fetch(u,o);let b={};try{b=await r.json()}catch(e){}if(r.status===401&&!u.includes('/login')){show(false)}if(!r.ok){const e=new Error(b.error||('Error '+r.status));e.body=b;throw e}return b}
+const jx=(u,m,b)=>api(u,{method:m,headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+function say(id,t,ok){const e=$(id);e.textContent=t;e.className='msg '+(ok?'ok':'bad');if(ok)setTimeout(()=>{if(e.textContent===t)e.textContent=''},3500)}
+function show(on){$('login').hidden=on;$('app').hidden=!on}
+const wa=(p,t)=>'https://wa.me/'+String(p).replace(/\D/g,'').replace(/^(\d{10})$/,'91$1')+(t?'?text='+encodeURIComponent(t):'');
+const ALLT=[['dash','Dashboard','staff'],['orders','Orders','staff'],['products','Products','manager'],['sell','Sell requests','staff'],['alerts','Rate alerts','staff'],['messages','Messages','staff'],['dealers','Dealers','manager'],['rates','Rates & margin','manager'],['formula','Price formula','manager'],['states','State-wise','manager'],['register','Register','manager'],['ledger','Kharcha/Udhaar','manager'],['customers','Customers','manager'],['card','Rate card','staff'],['settings','Settings','owner'],['staff','Staff & security','owner'],['account','Account','staff']];
+const LV={staff:0,manager:1,owner:2};
+function buildNav(){const l=LV[D.me.role],T=ALLT.filter(t=>l>=LV[t[2]]);$('nav').innerHTML=T.map((t,i)=>`<button type="button" data-t="${t[0]}" aria-pressed="${i===0}">${t[1]}</button>`).join('');ALLT.forEach(t=>$('t-'+t[0]).hidden=true);if(T.length)$('t-'+T[0][0]).hidden=false}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));ALLT.forEach(t=>$('t-'+t[0]).hidden=t[0]!==b.dataset.t)});
+
+async function load(){
+  D=await api('/api/admin/data');R=await fetch('/api/rates').then(r=>r.json()).catch(()=>({ok:false}));
+  $('gr').textContent=R.ok?'Gold 999: ₹ '+IN(R.gold.sell*10)+' / 10 g':'Live rate unavailable';$('me').textContent=D.me.user+' ('+D.me.role+')';
+  const cur=document.querySelector('#nav [aria-pressed="true"]'),keep=cur&&cur.dataset.t;buildNav();
+  if(keep){const b=document.querySelector('#nav [data-t="'+keep+'"]');if(b)b.click()}
+  dash();orders();products();sells();alerts();messagesUi();
+  if(D.rates){dealers();dealerApps();rates();states();formulaUi();register();ledger();customersUi()}
+  settings();staff();account();cardInit();initDl();
+}
+/* orders */
+const OS=['new','confirmed','dispatched','delivered','cancelled'];
+function orders(){
+  const st=$('of_s').value,q=$('of_q').value.toLowerCase(),f=$('of_f').value,t=$('of_t').value;
+  const L=D.orders.filter(o=>(st==='all'||o.status===st)&&(!q||(o.name+o.phone+o.product+o.id).toLowerCase().includes(q))&&(!f||day(o.ts)>=f)&&(!t||day(o.ts)<=t));
+  $('ob').innerHTML=L.map(o=>`<tr><td>${dt(o.ts)}<br><span class="note">${esc(o.id)}${o.invoiceNo?' · '+esc(o.invoiceNo):''}</span></td><td>${esc(o.product)}${o.dealer?'<br><span class="tag">dealer: '+esc(o.dealer)+'</span>':''}</td><td>${esc(o.qty)}</td><td>₹ ${IN(o.total)}</td>
+ <td><span class="tag">${esc(o.payStatus||'unpaid')}</span><br><span class="note">₹ ${IN(o.paid||0)} mila</span><br><button class="btn s" data-pay="${esc(o.id)}">Payment</button> ${(o.paid||0)<o.total?`<button class="btn s g" data-full="${esc(o.id)}">Poora mila</button>`:''}</td>
+ <td>${esc(o.name)}<br><span class="note">${esc(o.city)}${o.state?', '+esc(o.state):''}</span><br><a href="${wa(o.phone,'Namaste '+o.name+', aapka order '+o.id+' ke baare mein.')}" target="_blank" rel="noopener">${esc(o.phone)}</a></td>
+ <td><select data-o="${esc(o.id)}">${OS.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td>
+ <td style="white-space:nowrap"><a class="btn s" href="/api/admin/pdf/quote/${esc(o.id)}">Quote PDF</a> <a class="btn s g" href="/api/admin/pdf/invoice/${esc(o.id)}">Invoice PDF</a></td></tr>`).join('')||'<tr><td colspan="8">Koi order nahi mila.</td></tr>'}
+['of_s','of_q','of_f','of_t'].forEach(i=>$(i).addEventListener('input',orders));
+$('ob').addEventListener('change',async e=>{const s=e.target.closest('[data-o]');if(s)try{await jx('/api/admin/orders/'+s.dataset.o,'PATCH',{status:s.value});await load()}catch(x){alert(x.message)}});
+$('ob').addEventListener('click',async e=>{const p=e.target.closest('[data-pay]'),f=e.target.closest('[data-full]');try{
+  if(p){const o=D.orders.find(x=>x.id===p.dataset.pay),v=prompt('Is order ka ab tak kul kitna paisa mila? (₹)\nOrder total: ₹ '+IN(o.total),o.paid||0);if(v!==null){await jx('/api/admin/orders/'+o.id,'PATCH',{paid:v});await load()}}
+  if(f){const o=D.orders.find(x=>x.id===f.dataset.full);await jx('/api/admin/orders/'+o.id,'PATCH',{paid:o.total});await load()}}catch(x){alert(x.message)}});
+/* downloads bar */
+function mkDl(h){const r=h.dataset.r,own=!h.dataset.f;h.innerHTML=(own?'<label>From<input type="date" data-k="f"></label><label>To<input type="date" data-k="t"></label>':'')+'<a class="btn s g" data-k="pdf" href="#">⬇ PDF download</a> <a class="btn s" data-k="csv" href="#">⬇ Excel (CSV)</a>';
+  const upd=()=>{const f=own?h.querySelector('[data-k="f"]').value:$(h.dataset.f).value,t=own?h.querySelector('[data-k="t"]').value:$(h.dataset.to).value,q=new URLSearchParams();if(f)q.set('from',f);if(t)q.set('to',t);
+   if(r==='orders'){q.set('status',$('of_s').value);if($('of_q').value)q.set('q',$('of_q').value)}
+   const base='/api/admin/report/'+r+'?'+q.toString();h.querySelector('[data-k="pdf"]').href=base+'&fmt=pdf';h.querySelector('[data-k="csv"]').href=base+'&fmt=csv'};
+  h.oninput=upd;if(r==='orders')['of_s','of_q','of_f','of_t'].forEach(i=>$(i).addEventListener('input',upd));upd()}
+function initDl(){document.querySelectorAll('.dl[data-r]').forEach(h=>{if(!h.dataset.done){h.dataset.done=1;mkDl(h)}})}
+/* dashboard */
+function dash(){const t=day(Date.now()),O=D.orders,live=O.filter(o=>o.status!=='cancelled'),today=live.filter(o=>day(o.ts)===t);
+  const pend=live.filter(o=>['confirmed','dispatched','delivered'].includes(o.status)).reduce((a,o)=>a+Math.max(0,o.total-(o.paid||0)),0),low=D.products.filter(p=>p.trackStock&&p.stock<=p.lowStock).length;
+  const K=[['Aaj ke orders',today.length+' · ₹ '+IN(today.reduce((a,o)=>a+o.total,0))],['Naye orders (confirm baaki)',O.filter(o=>o.status==='new').length],['Payment baaki','₹ '+IN(pend)],['Kam stock wale product',low],['Naye sell requests',D.sellRequests.filter(r=>r.status==='new').length],['Naye messages',D.messages.filter(m=>m.status==='new').length],['Active rate alerts',D.alerts.filter(a=>a.status==='active').length]];
+  if(D.rates)K.push(['Dealer applications',D.dealerApps.filter(a=>a.status==='new').length]);
+  $('dk').innerHTML=K.map(k=>`<div><span class="note">${k[0]}</span><b>${k[1]}</b></div>`).join('');
+  const days=[...Array(7)].map((_,i)=>day(Date.now()-(6-i)*86400000)),v=days.map(d=>live.filter(o=>day(o.ts)===d).reduce((a,o)=>a+o.total,0)),mx=Math.max(1,...v);
+  $('dchart').innerHTML=`<svg viewBox="0 0 320 130" style="width:100%;max-width:440px" role="img" aria-label="7 day order value">${v.map((x,i)=>`<rect x="${12+i*44}" y="${100-x/mx*80}" width="30" height="${Math.max(1,x/mx*80)}" rx="3" fill="#C9962B"/><text x="${27+i*44}" y="117" text-anchor="middle" font-size="9" fill="currentColor">${days[i].slice(5)}</text>${x?`<text x="${27+i*44}" y="${96-x/mx*80}" text-anchor="middle" font-size="8" fill="currentColor">${x>=1e5?(x/1e5).toFixed(1)+'L':IN(x)}</text>`:''}`).join('')}</svg>`;
+  $('drec').innerHTML=O.slice(0,5).map(o=>`<div style="padding:6px 0;border-bottom:1px solid var(--ln)"><b>${esc(o.product)}</b> × ${esc(o.qty)} · ₹ ${IN(o.total)}<br><span class="note">${esc(o.name)} · ${esc(o.status)} · ${dt(o.ts)}</span></div>`).join('')||'<p class="note">Abhi koi order nahi.</p>';
+  const M=[...D.messages.filter(m=>m.status==='new').slice(0,4).map(m=>`<div style="padding:6px 0;border-bottom:1px solid var(--ln)"><b>Message:</b> ${esc(m.name)} · ${esc(m.message).slice(0,90)}</div>`),...D.sellRequests.filter(r=>r.status==='new').slice(0,4).map(r=>`<div style="padding:6px 0;border-bottom:1px solid var(--ln)"><b>Sell request:</b> ${esc(r.weight)} g ${esc(r.metal)} · ${esc(r.name)}</div>`)];
+  $('dmsg').innerHTML=M.join('')||'<p class="note">Kuch naya nahi.</p>'}
+/* messages + customers */
+function messagesUi(){$('mb').innerHTML=D.messages.map(m=>`<tr><td>${dt(m.ts)}</td><td>${esc(m.name)}</td><td>${m.phone?`<a href="${wa(m.phone,'Namaste '+m.name+', aapke message ke baare mein.')}" target="_blank" rel="noopener">${esc(m.phone)}</a>`:''}<br><span class="note">${esc(m.email)}</span></td><td>${esc(m.message)}</td><td>${sel(m.id,['new','replied','done'],m.status,'data-ms')}</td></tr>`).join('')||'<tr><td colspan="5">Abhi koi message nahi.</td></tr>'}
+$('mb').addEventListener('change',async e=>{const s=e.target.closest('[data-ms]');if(s)try{await jx('/api/admin/messages/'+s.dataset.ms,'PATCH',{status:s.value});await load()}catch(x){alert(x.message)}});
+function customersUi(){const C=new Map();D.orders.filter(o=>o.status!=='cancelled').forEach(o=>{const k=o.phone.replace(/\D/g,'').slice(-10),c=C.get(k)||{name:o.name,phone:o.phone,city:o.city,n:0,total:0,last:0};c.n++;c.total+=o.total;if(o.ts>c.last)c.last=o.ts;C.set(k,c)});
+  $('cub').innerHTML=[...C.values()].sort((a,b)=>b.total-a.total).map(c=>`<tr><td>${esc(c.name)}</td><td><a href="${wa(c.phone)}" target="_blank" rel="noopener">${esc(c.phone)}</a></td><td>${esc(c.city)}</td><td>${c.n}</td><td>₹ ${IN(c.total)}</td><td>${dt(c.last)}</td></tr>`).join('')||'<tr><td colspan="6">Abhi koi customer nahi.</td></tr>'}
+/* price formula */
+let CH=[];const KINDS=[['percent','% of rate'],['perGram','₹ per gram'],['per10g','₹ per 10 g'],['perKg','₹ per kg'],['perPiece','₹ per piece']];
+function formulaUi(){const F=D.formula;CH=JSON.parse(JSON.stringify(F.charges));chargeRows();
+  ['gold','silver','platinum'].forEach(m=>{$('bb_'+m+'_m').value=F.buyback[m].marginPct;$('bb_'+m+'_l').value=F.buyback[m].meltLossPct});$('bb_fee').value=F.buyback.testingFee;$('f_round').value=F.roundTo;
+  const cur=$('pv_p').value;$('pv_p').innerHTML='<option value="">— sirf metal rate —</option>'+D.products.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');$('pv_p').value=cur;pv()}
+function chargeRows(){$('fb').innerHTML=CH.map((c,i)=>`<tr data-i="${i}"><td><input data-c="name" value="${esc(c.name)}" style="min-width:120px"></td>
+ <td><select data-c="kind">${KINDS.map(k=>`<option value="${k[0]}" ${k[0]===c.kind?'selected':''}>${k[1]}</option>`).join('')}</select></td><td><input data-c="value" type="number" step="any" value="${esc(c.value)}" style="max-width:90px"></td>
+ <td style="white-space:nowrap">${['gold','silver','platinum'].map(m=>`<label class="mini"><input type="checkbox" data-cm="${m}" ${(c.metals||[]).includes(m)?'checked':''}>${m[0].toUpperCase()}</label>`).join('')}</td>
+ <td><select data-c="side">${[['sell','Bechte waqt (+)'],['buy','Kharidte waqt (−)'],['both','Dono']].map(k=>`<option value="${k[0]}" ${k[0]===c.side?'selected':''}>${k[1]}</option>`).join('')}</select></td>
+ <td><select data-c="productType">${[['all','Sab'],['coin','Sirf coin'],['bar','Sirf bar']].map(k=>`<option value="${k[0]}" ${k[0]===(c.productType||'all')?'selected':''}>${k[1]}</option>`).join('')}</select></td>
+ <td><label class="mini"><input type="checkbox" data-co="retailOnly" ${c.retailOnly?'checked':''}>sirf retail</label><br><label class="mini"><input type="checkbox" data-co="show" ${c.show!==false?'checked':''}>customer ko dikhao</label><br><label class="mini"><input type="checkbox" data-co="active" ${c.active!==false?'checked':''}>chalu</label></td><td><button class="btn s r" data-cd="${i}" type="button">X</button></td></tr>`).join('')||'<tr><td colspan="8" class="note">Abhi koi extra charge nahi. "+ Charge jodein" dabayein.</td></tr>'}
+function readCharges(){return [...$('fb').querySelectorAll('tr[data-i]')].map(tr=>{const g=k=>tr.querySelector(`[data-c="${k}"]`).value;return{id:CH[+tr.dataset.i].id,name:g('name'),kind:g('kind'),value:g('value'),side:g('side'),productType:g('productType'),metals:[...tr.querySelectorAll('[data-cm]')].filter(x=>x.checked).map(x=>x.dataset.cm),retailOnly:tr.querySelector('[data-co="retailOnly"]').checked,show:tr.querySelector('[data-co="show"]').checked,active:tr.querySelector('[data-co="active"]').checked}})}
+$('f_addc').onclick=()=>{CH=readCharges();CH.push({id:Math.random().toString(16).slice(2,12),name:'Commission',kind:'percent',value:0.5,metals:['gold','silver','platinum'],side:'sell',productType:'all',retailOnly:false,show:true,active:true});chargeRows()};
+$('fb').addEventListener('click',e=>{const b=e.target.closest('[data-cd]');if(b){CH=readCharges();CH.splice(+b.dataset.cd,1);chargeRows()}});
+$('f_save').onclick=async()=>{const bb={};['gold','silver','platinum'].forEach(m=>bb[m]={marginPct:$('bb_'+m+'_m').value,meltLossPct:$('bb_'+m+'_l').value});bb.testingFee=$('bb_fee').value;
+  try{await jx('/api/admin/formula','PUT',{charges:readCharges(),buyback:bb,roundTo:$('f_round').value});say('f_m','Saved. Site par turant lagu ho gaya.',1);await load()}catch(x){say('f_m',x.message)}};
+$('pv_go').onclick=pv;
+async function pv(){try{const r=await api('/api/admin/preview?product='+encodeURIComponent($('pv_p').value)),fm=(n,d)=>n.toLocaleString('en-IN',{maximumFractionDigits:d===undefined?2:d});
+  const L=(ls,m)=>ls.map(l=>`<tr><td>${esc(l.label)}${l.show===false?' <span class="tag">customer ko nahi dikhta</span>':''}</td><td style="text-align:right">${l.amt>=0?'+':'−'} ₹ ${fm(Math.abs(l.amt*m))}</td></tr>`).join('');
+  let h=Object.entries(r.metals).map(([k,m])=>`<div class="card" style="margin:0 0 12px"><h3 style="margin-top:0">${k[0].toUpperCase()+k.slice(1)}: ${m.unit} ka rate</h3><div class="row" style="align-items:start;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+   <table><tr><th colspan="2">Customer ko bechte waqt</th></tr><tr><td>Live rate (import duty ke saath)</td><td style="text-align:right">₹ ${fm(m.ref*m.mult)}</td></tr>${L(m.sellLines,m.mult)}<tr><th>Customer ka rate</th><th style="text-align:right">₹ ${fm(m.sell*m.mult)}</th></tr></table>
+   <table><tr><th colspan="2">Customer se kharidte waqt</th></tr><tr><td>Live rate (import duty ke saath)</td><td style="text-align:right">₹ ${fm(m.ref*m.mult)}</td></tr>${L(m.buyLines,m.mult)}<tr><th>Aapka kharid rate (999 purity)</th><th style="text-align:right">₹ ${fm(m.buy*m.mult)}</th></tr></table></div></div>`).join('');
+  if(r.product){const p=r.product;h+=`<div class="card" style="margin:0"><h3 style="margin-top:0">Product: ${esc(p.name)}</h3><table>${p.fixed?`<tr><td>Fixed price (GST se pehle)</td><td style="text-align:right">₹ ${fm(p.exGst)}</td></tr>`:`<tr><td>Metal value (margin aur charges ke saath)</td><td style="text-align:right">₹ ${fm(p.metalValue)}</td></tr><tr><td>Making charge</td><td style="text-align:right">+ ₹ ${fm(p.making)}</td></tr>${L(p.pieceLines,1)}<tr><td>Round off (₹${r.roundTo})</td><td style="text-align:right">₹ ${fm(p.exGst-p.metalValue-p.making-p.pieceLines.reduce((a,l)=>a+l.amt,0))}</td></tr>`}
+   <tr><th>Price (GST se pehle)</th><th style="text-align:right">₹ ${fm(p.exGst)}</th></tr><tr><td>GST</td><td style="text-align:right">+ ₹ ${fm(p.gst)}</td></tr><tr><th>Customer ko final</th><th style="text-align:right">₹ ${fm(p.total)}</th></tr><tr><td>Customer wapas bechega to aap doge</td><td style="text-align:right">₹ ${fm(p.buyBack)}</td></tr></table></div>`}
+  $('pv_out').innerHTML=h}catch(e){$('pv_out').textContent=e.message}}
+/* products */
+const price=p=>p.priceMode==='fixed'?+p.fixedPrice:(R&&R.ok?R[p.metal].sell*p.weight*p.purity/999+(+p.making||0):NaN);
+function products(){$('pb').innerHTML=D.products.slice().sort((a,b)=>a.sort-b.sort||a.weight-b.weight).map(p=>{const v=price(p)*(1+D.settings.gstRate),low=p.trackStock&&p.stock<=p.lowStock;
+ return `<tr><td>${p.image?`<img class="thumb" src="/uploads/${esc(p.image)}" alt="">`:'<div class="thumb"></div>'}</td><td><b>${esc(p.name)}</b><br><span class="tag">${esc(p.metal)} ${esc(p.type)}</span> ${p.featured?'<span class="tag">featured</span>':''} ${p.visible===false?'<span class="tag">hidden</span>':''}</td>
+ <td>${esc(p.weight)} g</td><td>${esc(p.purity)}</td><td>${isNaN(v)?'—':'₹ '+IN(v)} <span class="note">${p.priceMode==='fixed'?'(fixed)':'(auto)'}</span></td><td>${p.trackStock?`<span class="${low?'bad':'ok'}">${p.stock} bacha</span>${low?' ⚠':''}`:(p.inStock?'<span class="ok">In stock</span>':'<span class="bad">Out</span>')}</td>
+ <td style="white-space:nowrap">${LV[D.me.role]>=1?`<button class="btn s" data-e="${esc(p.id)}">Edit</button> <button class="btn s r" data-d="${esc(p.id)}">Delete</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="7">Koi product nahi.</td></tr>'}
+const F=['name','metal','type','weight','purity','making','sort','priceMode','fixedPrice','desc','details','stock','lowStock'];
+let IMGS=[],NEWF=[];
+function prevImgs(){$('f_prev').innerHTML=IMGS.map((x,i)=>`<span style="position:relative;display:inline-block;margin:0 8px 8px 0"><img class="thumb" style="width:80px;height:80px" src="/uploads/${esc(x)}" alt=""><button type="button" data-ri="${i}" class="btn s r" style="position:absolute;top:-7px;right:-7px;padding:0 7px">×</button></span>`).join('')+NEWF.map((f,i)=>`<span style="position:relative;display:inline-block;margin:0 8px 8px 0"><img class="thumb" style="width:80px;height:80px" src="${URL.createObjectURL(f)}" alt=""><button type="button" data-rn="${i}" class="btn s r" style="position:absolute;top:-7px;right:-7px;padding:0 7px">×</button></span>`).join('')||'<span class="note">Koi photo nahi</span>'}
+function openP(p){editing=p?p.id:null;$('pdt').textContent=p?'Edit product':'Add product';$('pm').textContent='';
+ F.forEach(k=>$('f_'+k).value=p?(p[k]??''):({metal:'gold',type:'bar',making:0,sort:100,priceMode:'auto',fixedPrice:0,stock:0,lowStock:5}[k]??''));
+ $('f_inStock').checked=p?p.inStock:true;$('f_featured').checked=p?!!p.featured:false;$('f_visible').checked=p?p.visible!==false:true;$('f_trackStock').checked=p?!!p.trackStock:false;
+ IMGS=p?(p.images||[]).slice():[];NEWF=[];$('f_images').value='';prevImgs();$('pd').showModal()}
+$('addp').onclick=()=>openP(null);$('pc').onclick=()=>$('pd').close();
+$('f_images').addEventListener('change',e=>{const room=4-IMGS.length-NEWF.length;[...e.target.files].slice(0,Math.max(0,room)).forEach(f=>{if(f.size>3*1024*1024)$('pm').textContent=''+f.name+' 3 MB se badi hai';else NEWF.push(f)});e.target.value='';prevImgs()});
+$('f_prev').addEventListener('click',e=>{const a1=e.target.closest('[data-ri]'),b1=e.target.closest('[data-rn]');if(a1)IMGS.splice(+a1.dataset.ri,1);if(b1)NEWF.splice(+b1.dataset.rn,1);prevImgs()});
+$('pb').addEventListener('click',async e=>{const ed=e.target.closest('[data-e]'),de=e.target.closest('[data-d]');if(ed)openP(D.products.find(p=>p.id===ed.dataset.e));if(de&&confirm('Delete karein?')){try{await api('/api/admin/products/'+de.dataset.d,{method:'DELETE'});await load()}catch(x){alert(x.message)}}});
+$('pf').addEventListener('submit',async e=>{e.preventDefault();const fd=new FormData();F.forEach(k=>fd.append(k,$('f_'+k).value));['inStock','featured','visible','trackStock'].forEach(k=>fd.append(k,$('f_'+k).checked));
+ fd.append('keep',JSON.stringify(IMGS));NEWF.forEach(f=>fd.append('images',f));
+ try{await api(editing?'/api/admin/products/'+editing:'/api/admin/products',{method:editing?'PUT':'POST',body:fd});$('pd').close();await load()}catch(x){$('pm').textContent=x.message}});
+/* sell requests + alerts */
+const sel=(id,opts,cur,attr)=>`<select ${attr}="${esc(id)}">${opts.map(s=>`<option ${s===cur?'selected':''}>${s}</option>`).join('')}</select>`;
+function sells(){$('sb2').innerHTML=D.sellRequests.map(r=>`<tr><td>${dt(r.ts)}</td><td><b>${esc(r.weight)} g ${esc(r.metal)}</b><br><span class="note">purity ${esc(r.purity)||'?'}</span></td><td>${esc(r.name)}<br><span class="note">${esc(r.city)}</span><br><a href="${wa(r.phone,'Namaste '+r.name+', aapki sell request ke baare mein.')}" target="_blank" rel="noopener">${esc(r.phone)}</a></td>
+ <td>${r.photo?`<a href="/api/admin/sellimg/${esc(r.photo)}" target="_blank" rel="noopener">Photo dekhein</a>`:'—'}</td><td>${esc(r.note)}</td><td>${sel(r.id,['new','contacted','done','rejected'],r.status,'data-sr')}</td></tr>`).join('')||'<tr><td colspan="6">Abhi koi request nahi.</td></tr>'}
+$('sb2').addEventListener('change',async e=>{const s=e.target.closest('[data-sr]');if(s)try{await jx('/api/admin/sell/'+s.dataset.sr,'PATCH',{status:s.value})}catch(x){alert(x.message)}});
+function alerts(){$('ab').innerHTML=D.alerts.map(a=>`<tr><td>${dt(a.ts)}</td><td>${esc(a.metal)}</td><td>${a.dir==='below'?'≤':'≥'} ₹ ${IN(a.target)} ${a.metal==='silver'?'/kg':'/10 g'}${a.hitPrice?'<br><span class="note">hit: ₹ '+IN(a.hitPrice)+'</span>':''}</td>
+ <td>${esc(a.name)}<br><a href="${wa(a.phone,'Namaste, aapka '+a.metal+' rate alert hit hua hai.')}" target="_blank" rel="noopener">${esc(a.phone)}</a></td><td>${sel(a.id,['active','triggered','done'],a.status,'data-al')}</td></tr>`).join('')||'<tr><td colspan="5">Abhi koi alert nahi.</td></tr>'}
+$('ab').addEventListener('change',async e=>{const s=e.target.closest('[data-al]');if(s)try{await jx('/api/admin/alerts/'+s.dataset.al,'PATCH',{status:s.value})}catch(x){alert(x.message)}});
+/* dealers */
+function dealers(){$('db2').innerHTML=D.dealers.map(d=>`<tr><td><b>${esc(d.name)}</b><br><span class="note">${esc(d.phone)}</span> ${d.active===false?'<span class="tag">band</span>':''}</td><td><code>${esc(d.code)}</code></td>
+ <td><input type="number" step="any" data-dp="${esc(d.id)}:gold10g" value="${d.premium.gold10g}" style="max-width:100px"></td><td><input type="number" step="any" data-dp="${esc(d.id)}:silverKg" value="${d.premium.silverKg}" style="max-width:100px"></td><td><input type="number" step="any" data-dp="${esc(d.id)}:platinum10g" value="${d.premium.platinum10g}" style="max-width:100px"></td>
+ <td style="white-space:nowrap"><button class="btn s g" data-dsave="${esc(d.id)}">Save</button> <a class="btn s" target="_blank" rel="noopener" href="${wa(d.phone,'Namaste, aapka dealer code: '+d.code+'. Hamari site ke Dealers page par isse login karein.')}">WhatsApp code</a> <button class="btn s" data-dcode="${esc(d.id)}">Naya code</button> <button class="btn s" data-dtog="${esc(d.id)}">${d.active===false?'Chalu':'Band'}</button> <button class="btn s r" data-ddel="${esc(d.id)}">Delete</button></td></tr>`).join('')||'<tr><td colspan="6">Abhi koi dealer nahi.</td></tr>'}
+function dealerApps(){$('dapp').innerHTML=(D.dealerApps||[]).map(x=>`<tr><td>${dt(x.ts)}</td><td><b>${esc(x.name)}</b><br><span class="note">${esc(x.firm)}</span></td><td><a href="${wa(x.phone,'Namaste '+x.name+', aapki dealer application ke baare mein.')}" target="_blank" rel="noopener">${esc(x.phone)}</a></td><td>${esc(x.city)}<br><span class="note">${esc(x.gstin)}</span></td><td>${esc(x.note)}</td><td>${esc(x.status)}</td>
+ <td style="white-space:nowrap">${x.status==='new'?`<button class="btn s g" data-ap="${esc(x.id)}">Approve</button> <button class="btn s r" data-rj="${esc(x.id)}">Reject</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7">Abhi koi application nahi.</td></tr>'}
+$('dapp').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{
+ if(b.dataset.ap){const d=await jx('/api/admin/dealers/from-app/'+b.dataset.ap,'POST',{});await load();alert('Dealer ban gaya. Code: '+d.code+'\nNeeche Dealers table mein uska premium set karein, phir "WhatsApp code" se code bhej dein.')}
+ else if(b.dataset.rj){await jx('/api/admin/dealer-apps/'+b.dataset.rj,'PATCH',{status:'rejected'});await load()}}catch(x){alert(x.message)}});
+$('d_add').onclick=async()=>{try{await jx('/api/admin/dealers','POST',{name:$('d_name').value,phone:$('d_phone').value,gold10g:$('d_g').value,silverKg:$('d_s').value,platinum10g:$('d_p').value});$('d_name').value='';say('d_m','Dealer ban gaya. Code table mein dekhein.',1);await load()}catch(x){say('d_m',x.message)}};
+$('db2').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{
+ if(b.dataset.dsave){const o={};document.querySelectorAll('[data-dp^="'+b.dataset.dsave+':"]').forEach(i=>o[i.dataset.dp.split(':')[1]]=i.value);await jx('/api/admin/dealers/'+b.dataset.dsave,'PUT',o)}
+ else if(b.dataset.dcode)await jx('/api/admin/dealers/'+b.dataset.dcode,'PUT',{newCode:true});
+ else if(b.dataset.dtog){const d=D.dealers.find(x=>x.id===b.dataset.dtog);await jx('/api/admin/dealers/'+d.id,'PUT',{active:d.active===false})}
+ else if(b.dataset.ddel&&confirm('Dealer delete karein?'))await api('/api/admin/dealers/'+b.dataset.ddel,{method:'DELETE'});
+ await load()}catch(x){alert(x.message)}});
+/* rates + states */
+function rates(){const r=D.rates;$('rmode').value=r.mode;[['pg','premium','gold10g'],['ps','premium','silverKg'],['pp','premium','platinum10g'],['bg','buySpread','gold10g'],['bs','buySpread','silverKg'],['bp','buySpread','platinum10g'],['mg','manual','gold10g'],['ms','manual','silverKg'],['mp','manual','platinum10g']].forEach(([i,a,k])=>$(i).value=r[a][k]);[['dg','gold'],['ds','silver'],['dp','platinum']].forEach(([i,k])=>$(i).value=r.duty[k])}
+$('sr').onclick=async()=>{try{await jx('/api/admin/rates','PUT',{mode:$('rmode').value,premium:{gold10g:$('pg').value,silverKg:$('ps').value,platinum10g:$('pp').value},buySpread:{gold10g:$('bg').value,silverKg:$('bs').value,platinum10g:$('bp').value},manual:{gold10g:$('mg').value,silverKg:$('ms').value,platinum10g:$('mp').value},duty:{gold:$('dg').value,silver:$('ds').value,platinum:$('dp').value}});say('rm','Saved',1);await load()}catch(x){say('rm',x.message)}};
+function states(){const SS=D.statesSilver||{};$('stb').innerHTML=D.STATES.map((n,i)=>{const g=+D.states[n]||0,s=+SS[n]||0;return `<tr><td>${esc(n)}</td><td><input type="number" step="any" data-sg="${i}" value="${g}" style="max-width:110px"></td><td><input type="number" step="any" data-ss="${i}" value="${s}" style="max-width:110px"></td><td>${R&&R.ok?'₹ '+IN(R.gold.sell*10+g):'—'}</td><td>${R&&R.ok?'₹ '+IN(R.silver.sell*1000+s):'—'}</td></tr>`}).join('')}
+$('alla').onclick=()=>{const v=$('allv').value;if(v!=='')document.querySelectorAll('[data-sg]').forEach(i=>i.value=v)};
+$('allb').onclick=()=>{const v=$('allsv').value;if(v!=='')document.querySelectorAll('[data-ss]').forEach(i=>i.value=v)};
+$('ss').onclick=async()=>{const g={},s={};document.querySelectorAll('[data-sg]').forEach(i=>{g[D.STATES[+i.dataset.sg]]=i.value});document.querySelectorAll('[data-ss]').forEach(i=>{s[D.STATES[+i.dataset.ss]]=i.value});try{await jx('/api/admin/states','PUT',{gold:g,silver:s});say('sm','Saved',1);await load()}catch(x){say('sm',x.message)}};
+/* register */
+$('r_date').value=day(Date.now());$('l_date').value=day(Date.now());
+function register(){const d=$('r_date').value||day(Date.now()),L=D.trades.filter(t=>day(t.ts)===d),M=['gold','silver','platinum'];
+ $('rb').innerHTML=L.map(t=>`<tr><td>${dt(t.ts)}</td><td>${t.type==='buy'?'Kharida':'Becha'}</td><td>${esc(t.metal)} ${esc(t.purity)}</td><td>${t.grams}</td><td>₹ ${IN(t.rate)}</td><td>₹ ${IN(t.grams*t.rate)}</td><td>${esc(t.party)}<br><span class="note">${esc(t.note)}</span></td><td><button class="btn s r" data-rd="${esc(t.id)}">X</button></td></tr>`).join('')||'<tr><td colspan="8">Is din koi entry nahi.</td></tr>';
+ $('r_sum').innerHTML=M.map(m=>{const b=L.filter(t=>t.metal===m&&t.type==='buy'),s=L.filter(t=>t.metal===m&&t.type==='sell'),g=a=>a.reduce((x,t)=>x+t.grams,0),v=a=>a.reduce((x,t)=>x+t.grams*t.rate,0),bg=g(b),sg=g(s);
+  const ab=bg?v(b)/bg:0,as=sg?v(s)/sg:0,mar=(bg&&sg)?Math.min(bg,sg)*(as-ab):0;return `<div><span class="note">${m}</span><b>Net ${(bg-sg).toFixed(2)} g</b><span class="note">kharida ${bg.toFixed(2)} g · becha ${sg.toFixed(2)} g</span><br><span class="note">anumaanit margin ₹ ${IN(mar)}</span></div>`}).join('');
+ $('r_stock').innerHTML=M.map(m=>{const n=D.trades.filter(t=>t.metal===m).reduce((x,t)=>x+(t.type==='buy'?t.grams:-t.grams),0);return `<div><span class="note">${m}</span><b>${n.toFixed(2)} g</b></div>`}).join('')}
+$('r_date').addEventListener('change',register);
+$('r_add').onclick=async()=>{try{await jx('/api/admin/trades','POST',{date:$('r_date').value,type:$('r_type').value,metal:$('r_metal').value,purity:$('r_pur').value,grams:$('r_g').value,rate:$('r_rate').value,party:$('r_party').value,note:$('r_note').value});$('r_g').value=$('r_rate').value=$('r_note').value='';say('r_m','Add ho gaya',1);await load()}catch(x){say('r_m',x.message)}};
+$('rb').addEventListener('click',async e=>{const b=e.target.closest('[data-rd]');if(b&&confirm('Entry delete karein?')){await api('/api/admin/trades/'+b.dataset.rd,{method:'DELETE'});await load()}});
+/* ledger */
+const LT={expense:'Kharcha',udhaar_diya:'Udhaar diya',vasooli:'Vasooli',udhaar_liya:'Udhaar liya',chukaya:'Chukaya'};
+function ledger(){const P={};D.ledger.filter(e=>e.type!=='expense').forEach(e=>{const p=P[e.party||'-']||(P[e.party||'-']={get:0,owe:0});if(e.type==='udhaar_diya')p.get+=e.amount;if(e.type==='vasooli')p.get-=e.amount;if(e.type==='udhaar_liya')p.owe+=e.amount;if(e.type==='chukaya')p.owe-=e.amount});
+ $('lbal').innerHTML=Object.entries(P).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.get>0?'₹ '+IN(v.get):'—'}</td><td>${v.owe>0?'₹ '+IN(v.owe):'—'}</td></tr>`).join('')||'<tr><td colspan="3">Koi udhaar nahi.</td></tr>';
+ const m=new Date().toISOString().slice(0,7);$('lexp').textContent='₹ '+IN(D.ledger.filter(e=>e.type==='expense'&&day(e.ts).startsWith(m)).reduce((x,e)=>x+e.amount,0));
+ $('lb2').innerHTML=D.ledger.slice(0,100).map(e=>`<tr><td>${day(e.ts)}</td><td>${LT[e.type]}</td><td>${esc(e.party)}</td><td>₹ ${IN(e.amount)}</td><td>${esc(e.note)}</td><td><button class="btn s r" data-ld="${esc(e.id)}">X</button></td></tr>`).join('')}
+$('l_add').onclick=async()=>{try{await jx('/api/admin/ledger','POST',{date:$('l_date').value,type:$('l_type').value,party:$('l_party').value,amount:$('l_amt').value,note:$('l_note').value});$('l_amt').value=$('l_note').value='';say('l_m','Add ho gaya',1);await load()}catch(x){say('l_m',x.message)}};
+$('lb2').addEventListener('click',async e=>{const b=e.target.closest('[data-ld]');if(b&&confirm('Delete karein?')){await api('/api/admin/ledger/'+b.dataset.ld,{method:'DELETE'});await load()}});
+/* rate card */
+function cardInit(){if(!$('c_state').options.length){D.STATES.forEach(s=>{const o=document.createElement('option');o.textContent=s;$('c_state').appendChild(o)});$('c_state').value='Delhi'}}
+$('c_make').onclick=()=>{$('c_img').src='/api/ratecard.svg?state='+encodeURIComponent($('c_state').value)+'&t='+Date.now();$('c_img').style.display='block'};
+$('c_dl').onclick=()=>{const im=$('c_img');if(!im.src){say('c_m','Pehle poster banayein');return}const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),i=new Image();i.onload=()=>{x.drawImage(i,0,0,1080,1350);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='rate-card-'+day(Date.now())+'.png';a.click()},'image/png')};i.src=im.src};
+$('c_txt').onclick=async()=>{if(!R||!R.ok){say('c_m','Rate unavailable');return}const st=$('c_state').value,a=(+D.states[st]||0)/10,g=R.gold.sell+a;
+ const t=`*${D.settings.name}* aaj ka bhav (${st})\nGold 24K: ₹${IN(g*10)} /10 g\nGold 22K: ₹${IN(g*10*.916)} /10 g\nSilver: ₹${IN(R.silver.sell*1000)} /kg\nPlatinum: ₹${IN(R.platinum.sell*10)} /10 g\n(GST se pehle)${D.settings.phoneShow?'\nCall: '+D.settings.phoneShow:''}`;
+ try{await navigator.clipboard.writeText(t);say('c_m','Copy ho gaya, WhatsApp mein paste karein',1)}catch(e){prompt('Copy karein:',t)}};
+/* settings, notify */
+const SK=['name','tagline','whatsapp','phoneShow','email','gstin','cin','hours','gstRate','address','banner','about','mission','founded','instagram','facebook','youtube','mapsUrl','businessState','quoteValid','panAbove','bank','terms'];
+function settings(){if(!$('s_businessState').options.length){$('s_businessState').innerHTML='<option value="">— chuniye —</option>'+D.STATES.map(s=>`<option>${esc(s)}</option>`).join('')}SK.forEach(k=>$('s_'+k).value=D.settings[k]??'');if(D.notify){$('n_chat').value=D.notify.telegramChat||'';$('n_tok').placeholder=D.notify.hasToken?'(save hai, naya daalo to badlega)':'Bot token'}}
+$('sset').onclick=async()=>{const b={};SK.forEach(k=>b[k]=$('s_'+k).value);try{await jx('/api/admin/settings','PUT',b);say('setm','Saved',1);await load()}catch(x){say('setm',x.message)}};
+$('n_save').onclick=async()=>{try{await jx('/api/admin/notify','PUT',{telegramToken:$('n_tok').value,telegramChat:$('n_chat').value});$('n_tok').value='';say('n_m','Saved',1);await load()}catch(x){say('n_m',x.message)}};
+$('n_test').onclick=async()=>{try{await jx('/api/admin/notify/test','POST');say('n_m','Test message bhej diya. Telegram dekhein.',1)}catch(x){say('n_m',x.message)}};
+/* staff */
+function staff(){if(!D.users)return;$('ub').innerHTML=D.users.map(u=>`<tr><td>${esc(u.user)} ${u.disabled?'<span class="tag">band</span>':''}</td><td>${sel(u.id,['owner','manager','staff'],u.role,'data-ur')}</td><td>${u.twofa?'ON':'—'}</td>
+ <td style="white-space:nowrap"><button class="btn s" data-upw="${esc(u.id)}">Naya password</button> <button class="btn s" data-utog="${esc(u.id)}">${u.disabled?'Chalu':'Band'}</button> ${u.twofa?`<button class="btn s" data-u2="${esc(u.id)}">2-step reset</button>`:''} <button class="btn s r" data-udel="${esc(u.id)}">Delete</button></td></tr>`).join('');
+ $('aub').innerHTML=D.audit.map(a=>`<tr><td>${dt(a.ts)}</td><td>${esc(a.user)}</td><td>${esc(a.action)}</td><td>${esc(a.detail)}</td></tr>`).join('')}
+$('u_add').onclick=async()=>{try{await jx('/api/admin/users','POST',{user:$('u_name').value,password:$('u_pw').value,role:$('u_role').value});$('u_name').value=$('u_pw').value='';say('u_m','User ban gaya',1);await load()}catch(x){say('u_m',x.message)}};
+$('ub').addEventListener('change',async e=>{const s=e.target.closest('[data-ur]');if(s)try{await jx('/api/admin/users/'+s.dataset.ur,'PUT',{role:s.value});await load()}catch(x){alert(x.message);await load()}});
+$('ub').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{
+ if(b.dataset.upw){const p=prompt('Naya password (8+ akshar):');if(p)await jx('/api/admin/users/'+b.dataset.upw,'PUT',{password:p})}
+ else if(b.dataset.utog){const u=D.users.find(x=>x.id===b.dataset.utog);await jx('/api/admin/users/'+u.id,'PUT',{disabled:!u.disabled})}
+ else if(b.dataset.u2)await jx('/api/admin/users/'+b.dataset.u2,'PUT',{reset2fa:true});
+ else if(b.dataset.udel&&confirm('User delete karein?'))await api('/api/admin/users/'+b.dataset.udel,{method:'DELETE'});
+ await load()}catch(x){alert(x.message)}});
+/* account + 2FA */
+function account(){const on=D.me.twofa;
+ $('tf_s').textContent=on?'Chalu hai. Login par aapki authenticator app ka 6 digit code lagta hai.':'Abhi band hai. Yeh zaroori nahi hai, par chalu karne se password chori hone par bhi admin surakshit rehta hai.';
+ $('tf_box').innerHTML=on?'<label>Password<input id="tf_pw" type="password"></label><label>Authenticator ka abhi ka code<input id="tf_dc" inputmode="numeric" maxlength="6"></label><button class="btn r" id="tf_off" type="button">2-step band karein</button>':'<button class="btn g" id="tf_on" type="button">Setup shuru karein (3 step)</button>'}
+$('tf_box').addEventListener('click',async e=>{const b=e.target.id;try{
+ if(b==='tf_on'){const r=await jx('/api/admin/2fa/setup','POST');
+  $('tf_box').innerHTML=`<ol class="steps2"><li><b>App install karein</b><br><span class="note">Phone ke Play Store ya App Store se <b>Google Authenticator</b> (ya Microsoft Authenticator) download karein.</span></li>
+  <li><b>QR code scan karein</b><br><span class="note">App kholkar neeche <b>+</b> dabayein, phir <b>Scan a QR code</b> chunein aur is QR ko scan karein.</span><br>${r.qr?`<img src="${esc(r.qr)}" alt="QR code" width="200" height="200" style="margin:8px 0;background:#fff;padding:6px;border-radius:8px">`:''}
+  <br><span class="note">QR nahi chal raha? App mein <b>Enter a setup key</b> chunkar yeh key daalein (Time based): <code style="word-break:break-all">${esc(r.secret)}</code></span></li>
+  <li><b>Code likhkar confirm karein</b><br><span class="note">App ab ek 6 digit code dikhayegi. Use yahan likhein.</span><label style="margin-top:8px">6 digit code<input id="tf_c" inputmode="numeric" maxlength="6"></label><button class="btn g" id="tf_ok" type="button">Confirm karein</button></li></ol>
+  <p class="note">Jab tak aap Confirm nahi karte, login par code nahi poocha jaayega.</p>`}
+ else if(b==='tf_ok'){await jx('/api/admin/2fa/enable','POST',{code:$('tf_c').value});say('tf_m','Ho gaya. Ab login par code lagega.',1);await load()}
+ else if(b==='tf_off'){await jx('/api/admin/2fa/disable','POST',{password:$('tf_pw').value,code:$('tf_dc').value});say('tf_m','2-step band ho gaya',1);await load()}}catch(x){say('tf_m',x.message)}});
+$('apw').onclick=async()=>{try{await jx('/api/admin/password','PUT',{current:$('a_cur').value,next:$('a_new').value});say('am','Password badal gaya.',1);$('a_cur').value=$('a_new').value=''}catch(x){say('am',x.message)}};
+/* login */
+$('lb').onclick=async()=>{try{await jx('/api/admin/login','POST',{user:$('lu').value,password:$('lp').value,code:$('lc').value});$('lp').value=$('lc').value='';$('lm').textContent='';$('lcw').hidden=true;show(true);await load()}catch(x){if(x.body&&x.body.need2fa){$('lcw').hidden=false;$('lc').focus()}$('lm').textContent=x.message}};
+[$('lp'),$('lc')].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')$('lb').click()}));
+$('lo').onclick=async()=>{await api('/api/admin/logout',{method:'POST'});show(false)};
+$('su_btn').onclick=async()=>{const m=$('su_msg');if($('su_pw').value!==$('su_pw2').value){m.textContent='Dono password ek jaise nahi hain';return}
+ try{await jx('/api/admin/setup','POST',{user:$('su_user').value,password:$('su_pw').value});$('setup').hidden=true;show(true);await load()}catch(x){m.textContent=x.message}};
+(async()=>{try{const st=await fetch('/api/admin/status').then(r=>r.json());if(st.setup){$('login').hidden=true;$('setup').hidden=false;return}}catch(e){}
+ try{await load();show(true)}catch(e){show(false)}})();
+</script>
+<script>
+/* har list ka professional PDF (print > Save as PDF) */
+document.querySelectorAll('section[id^="t-"]').forEach(sec=>{if(!sec.querySelector('table'))return;
+ const b=document.createElement('button');b.type='button';b.textContent='Download PDF';b.style.margin='0 0 10px';
+ sec.querySelector('h2').after(b);
+ b.onclick=()=>{const w=open('','_blank');if(!w){alert('Pop-up allow karein');return}
+  const s=(typeof D!=='undefined'&&D.settings)||{},e=x=>String(x||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const body=[...sec.querySelectorAll('table')].filter(t=>t.offsetParent).map(t=>{const c=t.cloneNode(true),o=t.querySelectorAll('input,select,textarea');
+   c.querySelectorAll('input,select,textarea').forEach((n,i)=>{const v=o[i];n.replaceWith(v.tagName==='SELECT'?(v.selectedOptions[0]||{}).text||'':v.value)});
+   c.querySelectorAll('button,img,a.btn').forEach(n=>n.remove());return c.outerHTML}).join('<br>');
+  const title=sec.querySelector('h2').textContent;
+  w.document.write(`<meta charset="utf-8"><title>${e(title)}</title><style>@page{size:A4 landscape;margin:12mm}body{font:12px Arial,sans-serif;color:#111}header{display:flex;justify-content:space-between;border-bottom:3px solid #9A6F12;padding-bottom:8px;margin-bottom:12px}h1{margin:0;font-size:22px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #bbb;padding:5px 7px;text-align:left;vertical-align:top}th{background:#121A2B;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}thead{display:table-header-group}tr{break-inside:avoid}</style><header><div><h1>${e(s.name)}</h1>${e(s.address)}<br>${e(s.phoneShow)} ${s.gstin?'GSTIN: '+e(s.gstin):''}</div><div style="text-align:right"><b>${e(title)}</b><br>${new Date().toLocaleString('en-IN')}</div></header>${body}`);
+  w.document.close();w.focus();setTimeout(()=>w.print(),300)}});
+</script>
+<style>
+:root{--bg:#FAF8F3;--sf:#fff;--ink:#1C1410;--mut:#6B5D52;--ln:#E8DFCF;--navy:#35101A;--brass:#8C6814;--gold:#D9B35B}
+@media (prefers-color-scheme:dark){:root{--bg:#120A0C;--sf:#1E1215;--ink:#F3ECE1;--mut:#B5A597;--ln:#3A272B;--navy:#22090F;--brass:#D9B35B}}
+h2{font-family:Georgia,serif;font-weight:400}header{border-bottom:2px solid var(--gold)}
+.card{box-shadow:0 6px 24px rgba(53,16,26,.07)}
+section:not([hidden]){animation:fin .4s ease}@keyframes fin{from{opacity:0;transform:translateY(10px)}}
+@media(min-width:900px){#app>.w{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:22px;align-content:start}
+#app>.w>*{grid-column:2}#app>.w>#nav{grid-column:1;grid-row:1/span 40;flex-direction:column;flex-wrap:nowrap;align-self:start;position:sticky;top:12px}
+#nav button{text-align:left;border-radius:6px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<script>
+/* Aaj ka bhav: bechne aur kharidne ka margin ek jagah */
+(()=>{const M=[['gold','Gold (10 g)','gold10g',10],['silver','Silver (1 kg)','silverKg',1000],['platinum','Platinum (10 g)','platinum10g',10]];
+const box=document.createElement('div');box.className='card';box.hidden=true;
+box.innerHTML='<h2>Aaj ka bhav set karein</h2><p>Bechte waqt market se kitna upar, aur kharidte waqt kitna neeche (rupaye).</p>'+M.map(([k,n])=>`<h3>${n}</h3><div class="row"><label>Bechne ka margin (+)<input type="number" step="any" id="q_s_${k}"></label><label>Kharidne mein kam (−)<input type="number" step="any" min="0" id="q_b_${k}"></label></div><p id="q_v_${k}"></p>`).join('')+'<button type="button" class="btn g" id="q_go">Save bhav</button> <span id="q_m" role="status"></span>';
+document.getElementById('t-dash').prepend(box);const $q=i=>document.getElementById(i);
+async function preview(){const R=await api('/api/rates');M.forEach(([k,,,x])=>{const f=v=>'₹ '+Math.round(v*x).toLocaleString('en-IN');$q('q_v_'+k).innerHTML=R.ok?`Site pe bechne ka bhav <b>${f(R[k].sell)}</b>, aapka kharidne ka bhav <b>${f(R[k].buy)}</b> (GST se pehle)`:'Live rate abhi nahi mil raha.'})}
+const old=rates;rates=function(){old();box.hidden=false;M.forEach(([k,,key])=>{$q('q_s_'+k).value=D.rates.premium[key];$q('q_b_'+k).value=D.rates.buySpread[key]});preview().catch(()=>{})};
+$q('q_go').onclick=async()=>{const r=JSON.parse(JSON.stringify(D.rates));M.forEach(([k,,key])=>{r.premium[key]=+$q('q_s_'+k).value||0;r.buySpread[key]=+$q('q_b_'+k).value||0});
+try{await api('/api/admin/rates',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)});await load();$q('q_m').textContent='Save ho gaya.'}catch(e){$q('q_m').textContent=e.message}};
+})();
+</script>
+</body>
+</html>

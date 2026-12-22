@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahkar | Live Gold, Silver &amp; Platinum Rates, Coins and Bars</title>
+<meta name="description" content="Live gold, silver and platinum rates in rupees for every state. Buy coins and bars, sell back to us, order on WhatsApp.">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0E1630"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F3F7;--sf:#fff;--ink:#121A2B;--mut:#505B72;--ln:#D3D8E2;--navy:#0E1630;--brass:#9A6F12;--gold:#E2B54A;--up:#1B8A4B}
+@media (prefers-color-scheme:dark){:root{--bg:#0A0F1F;--sf:#121A33;--ink:#E9ECF4;--mut:#9AA6C2;--ln:#222D4D;--navy:#060A16;--brass:#E2B54A}}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:600;line-height:1.12;margin:0}
+a{color:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+#setup{background:#FFE9A8;color:#3A2C00;text-align:center;padding:8px 14px;font-size:14.5px}
+header{position:sticky;top:0;background:var(--navy);color:#EEF0F4;z-index:10}
+header .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding-top:11px;padding-bottom:11px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 26px "Newsreader",Georgia,serif}
+.logo i{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#8A6212,#F4D77E 50%,#B98720)}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:500}
+nav a{text-decoration:none;color:#B5BFDA;border-bottom:2px solid transparent;padding:2px 0}
+nav a:hover,nav a[aria-current]{color:#fff;border-color:var(--gold)}
+.btn{display:inline-block;padding:12px 22px;border-radius:4px;font:600 16px "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer;border:0}
+.g{background:var(--gold);color:#1A1405}.d{background:var(--navy);color:#fff}.o{border:1px solid #4A5886;color:#EEF0F4}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.view{display:none}.view.on{display:block}
+.hero{background:radial-gradient(ellipse at 80% 20%,#22305F,var(--navy) 65%);color:#EEF0F4;padding:56px 0 64px}
+.hero h1{font-size:clamp(34px,5.2vw,56px);max-width:16ch}.hero p{color:#B5BFDA;max-width:52ch;margin:16px 0 24px}
+.tick{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:34px}
+.tk{background:rgba(255,255,255,.07);border:1px solid #2F3C6B;border-radius:8px;padding:14px 16px}
+.tk small{color:#B5BFDA;display:block;font-size:13px}.tk b{font:600 28px "Newsreader",Georgia,serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.tk span{display:block;color:#B5BFDA;font-size:13px}
+.stat{font-size:13.5px;color:#B5BFDA;margin-top:10px}
+.pagehead{background:var(--navy);color:#EEF0F4;padding:40px 0}.pagehead h1{font-size:clamp(30px,4.4vw,46px)}.pagehead p{color:#B5BFDA;margin:8px 0 0;max-width:62ch}
+section.s{padding:48px 0}.alt{background:var(--sf);border-block:1px solid var(--ln)}
+h2.t{font-size:clamp(25px,3.2vw,36px);margin-bottom:10px}.lead{color:var(--mut);max-width:64ch;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:20px}.alt .card{background:var(--bg)}
+.card h3{font-size:21px;margin-bottom:4px}.card p{margin:0;color:var(--mut);font-size:15.5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
+.steps b{display:block;font-size:18px}.steps i{font:600 30px "Newsreader",Georgia,serif;color:var(--brass);font-style:normal}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--ln)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--ln);font-variant-numeric:tabular-nums}th{color:var(--mut);font-size:14px;background:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.tabs button{padding:8px 16px;border:1px solid var(--ln);background:none;color:var(--ink);border-radius:20px;font:500 15px "Instrument Sans",sans-serif;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.pc{background:var(--sf);border:1px solid var(--ln);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .15s,box-shadow .15s}
+.pc:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(0,0,0,.4)}
+.pc .im{position:relative;aspect-ratio:1/1;overflow:hidden;background:radial-gradient(circle at 50% 30%,#fff,#E2E3E8)}
+.pc .im img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);max-width:none;max-height:none;object-fit:contain}
+.pc .im svg{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px)}
+.pc .tx{padding:14px;display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.pc .tx b{font-size:16.5px;line-height:1.25;overflow-wrap:anywhere}
+.pc .tx small{color:var(--mut);line-height:1.35}
+.pc .desc{color:var(--mut);font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pc .pr{font:600 24px "Newsreader",Georgia,serif;font-variant-numeric:tabular-nums;margin-top:6px}
+.pc .btn{margin-top:auto;padding:10px;text-align:center}.pc .tx>.btn{margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+label{display:grid;gap:5px;font-weight:500;font-size:15px;margin-bottom:12px}
+input,select{font:inherit;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:4px;padding:11px}
+.out{font:600 clamp(28px,5vw,42px)/1.1 "Newsreader",Georgia,serif}
+dialog{border:1px solid var(--ln);border-radius:10px;background:var(--sf);color:var(--ink);padding:24px;max-width:420px;width:92%}
+dialog::backdrop{background:rgba(5,8,20,.6)}
+.note{color:var(--mut);font-size:14px}
+.pol h3{margin:26px 0 6px;font-size:22px}.pol p{color:var(--mut);margin:0 0 8px;max-width:75ch}
+footer{background:var(--navy);color:#B5BFDA;padding:34px 0;font-size:14.5px}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px}
+.logo{perspective:260px}
+.logo i{box-shadow:inset 0 0 0 3px #C9962B,inset 0 0 8px rgba(70,40,0,.6)}
+.logo:hover i{animation:cs 1.6s linear infinite}
+.hg{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:360px;touch-action:none}
+.halo{position:absolute;width:min(430px,92vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(226,181,74,.42),rgba(226,181,74,.08) 45%,transparent 68%);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.75}}
+.floatw{position:relative;perspective:1100px;animation:flt 5s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-12px)}}
+.tilt{width:min(280px,66vw);aspect-ratio:1;transform-style:preserve-3d;transition:transform .15s ease-out}
+.cspin{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:cs 10s linear infinite}
+.stage:hover .cspin{animation-duration:3.4s}
+@keyframes cs{to{transform:rotateY(360deg)}}
+.face{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;transform:translateZ(6px);overflow:hidden;box-shadow:0 0 0 1px #6A4A0C}
+.face.bk{transform:rotateY(180deg) translateZ(6px)}
+.face svg{width:100%;height:100%;display:block}
+.face::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.75) 50%,transparent 62%);background-size:260% 100%;background-position:160% 0;animation:shine 4s ease-in-out infinite;mix-blend-mode:soft-light}
+@keyframes shine{0%{background-position:160% 0}55%,100%{background-position:-60% 0}}
+.ed{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#C9962B,#7A5410);box-shadow:inset 0 0 0 2px #E2B54A}
+.cshadow{width:150px;height:16px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 70%);margin-top:18px;animation:shd 5s ease-in-out infinite}
+@keyframes shd{50%{transform:scale(.8);opacity:.6}}
+.sp{position:absolute;width:14px;height:14px;background:radial-gradient(circle,#fff,rgba(255,255,255,.2) 60%,transparent 70%);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 2.8s ease-in-out infinite;opacity:0}
+.sp:nth-of-type(1){top:12%;left:14%}.sp:nth-of-type(2){top:22%;right:10%;animation-delay:.7s;width:10px;height:10px}.sp:nth-of-type(3){bottom:26%;left:6%;animation-delay:1.4s;width:11px;height:11px}.sp:nth-of-type(4){bottom:20%;right:14%;animation-delay:2.1s}.sp:nth-of-type(5){top:6%;left:52%;animation-delay:1s;width:9px;height:9px}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.hero{background-image:radial-gradient(ellipse at 78% 30%,#22305F,var(--navy) 65%),radial-gradient(rgba(226,181,74,.13) 1px,transparent 1.2px);background-size:auto,24px 24px}
+.live{display:inline-flex;align-items:center;gap:8px;background:rgba(91,208,138,.14);color:#8FE6B1;border:1px solid rgba(91,208,138,.4);border-radius:20px;padding:4px 12px;font-size:13.5px;font-weight:600;margin-bottom:14px}
+.live i{width:8px;height:8px;border-radius:50%;background:#5BD08A;box-shadow:0 0 0 0 rgba(91,208,138,.7);animation:lv 1.6s infinite}
+@keyframes lv{70%{box-shadow:0 0 0 9px rgba(91,208,138,0)}100%{box-shadow:0 0 0 0 rgba(91,208,138,0)}}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px;color:#B5BFDA;font-size:14.5px}.ticks li::before{content:"✓ ";color:var(--gold);font-weight:700}
+.marq{background:var(--navy);color:#EEF0F4;overflow:hidden;border-top:1px solid #1E2A52;border-bottom:1px solid #1E2A52}
+.mt{display:flex;gap:56px;white-space:nowrap;padding:11px 0;width:max-content;animation:mq 32s linear infinite;font-size:15px}.marq:hover .mt{animation-play-state:paused}.mt b{color:var(--gold)}.mt .chg.up{color:#5BD08A}.mt .chg.dn{color:#FF8A80}
+@keyframes mq{to{transform:translateX(-50%)}}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:24px}
+.catc{display:block;text-decoration:none;background:linear-gradient(160deg,#141C3A,#070A18);color:#fff;border:1px solid #2A3560;border-radius:14px;padding:22px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.catc:hover{transform:translateY(-5px);box-shadow:0 18px 34px -18px rgba(0,0,0,.7);border-color:var(--gold)}
+.catc h3{font-size:26px}.catc p{color:#B5BFDA;margin:4px 0 12px;font-size:15px}.catc .pp{font:600 22px "Newsreader",Georgia,serif;color:var(--gold)}.catc .go{display:block;margin-top:8px;font-size:14px;color:#B5BFDA}
+.catc .ca{position:absolute;right:10px;top:10px;width:120px;height:120px;opacity:.95}.catc .ca svg{width:100%;height:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:24px}
+.why>*{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:20px}.alt .why>*{background:var(--bg)}.why>a{display:block;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}.why>a:hover{transform:translateY(-3px);border-color:var(--gold)}.steps a{display:block;text-decoration:none;color:inherit}.steps a:hover b{color:var(--brass)}
+.why i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#F4D77E,#B98720);color:#3A2704;font-style:normal;font-size:19px;font-weight:700;margin-bottom:10px}
+.why b{display:block;font:600 19px "Newsreader",Georgia,serif;margin-bottom:2px}.why span{color:var(--mut);font-size:15.5px}
+.cta2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.cta2>div{border-radius:14px;padding:26px;background:linear-gradient(135deg,#1B2650,#0E1630);color:#EEF0F4;border:1px solid #2A3560}.cta2>div:nth-child(2){background:linear-gradient(135deg,#7A5410,#C9962B);color:#1F1604;border:0}
+.cta2 h3{font-size:26px;margin-bottom:6px}.cta2 p{margin:0 0 14px;opacity:.9}.cta2 .btn.o{margin:0}
+@media (prefers-reduced-motion:reduce){.cspin,.floatw,.halo,.face::after,.cshadow,.sp,.live i,.mt,.logo:hover i{animation:none}.marq{overflow-x:auto}.tilt{transition:none}.sp{opacity:.7}}
+.panel{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:18px}
+.rtop{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.rtop label{display:flex;align-items:center;gap:8px;margin:0}
+.ptl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.pt{background:#FBF1D8;color:#2B2100;border-radius:8px;padding:16px 18px}
+.pt small{display:block;font-size:14px}.pt b{display:block;font:600 30px "Newsreader",Georgia,serif;font-variant-numeric:tabular-nums}.pt span{font-size:13.5px;color:#6A5300}
+@media (prefers-color-scheme:dark){.pt{background:#2A2410;color:#F5E8BE}.pt span{color:#D9C27A}}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0 30px}
+.cgrid div{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:12px 14px}.cgrid small{color:var(--mut);display:block}.cgrid b{font:600 22px "Newsreader",Georgia,serif;font-variant-numeric:tabular-nums}
+details{background:var(--sf);border:1px solid var(--ln);border-radius:8px;margin-bottom:10px}
+summary{cursor:pointer;padding:14px 18px;font:600 18px "Newsreader",Georgia,serif;list-style:none}summary::after{content:"+";float:right}details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 18px 16px;color:var(--mut)}
+
+.chg{font-size:12.5px;font-weight:600;margin-left:6px}.chg.up{color:#1B8A4B}.chg.dn{color:#C23B3B}
+.tk .chg.up{color:#5BD08A}.tk .chg.dn{color:#FF8A80}
+.cform{display:grid;gap:4px}.cres{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:14px;margin-top:8px}.cres div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.tl2{list-style:none;padding:0;margin:12px 0}.tl2 li{padding:6px 0 6px 18px;border-left:3px solid var(--gold)}
+@media (max-width:760px){.two,.hg{grid-template-columns:1fr}section.s{padding:36px 0}}
+
+/* ===== v4 additions ===== */
+.pc .im{display:block}.pn{text-decoration:none;color:inherit}.pn:hover b{color:var(--brass)}
+.pc{cursor:pointer}.pbtns{display:flex;gap:8px;margin-top:12px}.pbtns .btn{flex:1;margin:0!important;padding:9px 6px!important;font-size:14.5px;text-align:center}
+.crumbs{font-size:14px;color:var(--mut);margin:0 0 6px}.crumbs a{color:var(--brass)}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:14px}
+.pmain{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#fff,#D9DBE2)}
+.pmain img,.pmain svg{position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);object-fit:contain}
+.pthumbs{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.pthumbs button{width:72px;height:72px;border:2px solid var(--ln);border-radius:10px;background:#E6E7EC;padding:0;cursor:pointer;overflow:hidden}.pthumbs button[aria-pressed="true"]{border-color:var(--gold)}.pthumbs img{width:100%;height:100%;object-fit:contain}
+.pinfo h1{font-size:clamp(28px,4vw,40px);margin:8px 0}.pbig{font:600 42px/1.1 "Newsreader",Georgia,serif;font-variant-numeric:tabular-nums}
+.ptab{width:100%;border-collapse:collapse;margin:10px 0;background:none;border:0}.ptab td{padding:6px 0;border-bottom:1px dashed var(--ln)}.ptab td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.pfacts{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.pfacts li{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:8px 12px;font-size:14.5px}
+.pbuy{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:14px 0}.pbuy label{margin:0;max-width:110px}
+.skel b,.skel span,.skel small{background:linear-gradient(90deg,#d6d6d6 25%,#ececec 37%,#d6d6d6 63%);background-size:400% 100%;animation:sk 1s infinite;color:transparent!important;border-radius:6px}
+@keyframes sk{0%{background-position:100% 0}100%{background-position:0 0}}
+.sc2{text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column;gap:2px;transition:border-color .15s}
+.sc2:hover{border-color:var(--gold)}.sc2.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(226,181,74,.2),transparent)}.sc2 small{color:var(--mut)}.sc2 b{font:600 20px "Newsreader",Georgia,serif}.sc2 em{font-style:normal;font-size:12px;font-weight:600}.sc2 em.up{color:#1B8A4B}.sc2 em.dn{color:#C23B3B}
+.bdbar{display:flex;height:22px;border-radius:11px;overflow:hidden;margin:6px 0 12px;background:var(--ln)}.bdbar span{display:block;min-width:2px}
+.bdt{width:100%;border-collapse:collapse;background:none;border:0}.bdt td,.bdt th{padding:6px 0;border-bottom:1px solid var(--ln);text-align:left;background:none}.bdt td:last-child,.bdt th:last-child{text-align:right;font-variant-numeric:tabular-nums}.bdt i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.gl{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--ln)}.gl span{color:var(--mut)}
+.calcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
+.calcc{display:flex;align-items:center;gap:14px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:20px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.calcc:hover{transform:translateY(-3px);border-color:var(--gold)}.calcc i{flex:none;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#F4D77E,#B98720);display:grid;place-items:center;font-style:normal;font-size:22px;color:#3A2704}
+.calcc b{font:600 19px "Newsreader",Georgia,serif}.calcc span{margin-left:auto;color:var(--brass);font-size:22px}
+a.qlink{display:block;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}a.qlink:hover{transform:translateY(-3px);border-color:var(--gold)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;font-size:28px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.35);animation:fabp 2.4s infinite}
+@keyframes fabp{70%{box-shadow:0 8px 20px rgba(0,0,0,.35),0 0 0 14px rgba(37,211,102,0)}}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#0E1630;color:#fff;border:1px solid var(--gold);border-radius:10px;padding:12px 18px;max-width:92vw;opacity:0;pointer-events:none;transition:.25s;z-index:40}#toast.on{opacity:1;transform:translateX(-50%)}
+.live.off{background:rgba(255,168,67,.14);color:#FFC078;border-color:rgba(255,168,67,.45)}.live.off i{background:#FFA94D;animation:none}
+.dz2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}.perk{list-style:none;padding:0;margin:0}.perk li{padding:8px 0 8px 28px;position:relative}.perk li::before{content:"✓";position:absolute;left:0;color:var(--brass);font-weight:700}
+.abx{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:start}.abx p{color:var(--mut);margin:0 0 12px;font-size:17.5px}
+.mq{font:500 clamp(22px,3vw,30px)/1.3 "Newsreader",Georgia,serif;border-left:4px solid var(--gold);padding-left:18px;margin:0}
+.ccards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.ccards .card{display:flex;flex-direction:column;gap:6px}.ccards .card i{font-style:normal;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#F4D77E,#B98720);color:#3A2704;display:grid;place-items:center;font-size:18px}
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.soc a{border:1px solid var(--ln);border-radius:20px;padding:6px 14px;text-decoration:none;font-size:14.5px}.soc a:hover{border-color:var(--gold)}
+.nav2 a.btn{padding:6px 12px}
+/* coin v2 */
+.ed{background:repeating-conic-gradient(#D9A93C 0 4deg,#7A5410 4deg 8deg)!important;box-shadow:none!important}
+.face::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--mx,30%) var(--my,22%),rgba(255,255,255,.6),transparent 44%);mix-blend-mode:soft-light}
+.face{box-shadow:0 0 0 1px #6A4A0C,0 20px 40px -18px rgba(0,0,0,.8)}
+@media (max-width:760px){.pd,.abx{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fab,.skel b,.skel span,.skel small{animation:none}#toast{transition:none}}
+</style>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;600;700&display=swap");
+:root{--bg:#FAF8F3;--sf:#fff;--ink:#1C1410;--mut:#6B5D52;--ln:#E8DFCF;--navy:#35101A;--brass:#8C6814;--gold:#D9B35B}
+@media (prefers-color-scheme:dark){:root{--bg:#120A0C;--sf:#1E1215;--ink:#F3ECE1;--mut:#B5A597;--ln:#3A272B;--navy:#22090F;--brass:#D9B35B}}
+body{font-family:Manrope,system-ui,sans-serif}
+h1,h2,h3,.pbig{font-family:Marcellus,Georgia,serif!important;font-weight:400!important}
+header{transition:box-shadow .3s;border-bottom:1px solid rgba(217,179,91,.35)}header.sc{box-shadow:0 8px 30px rgba(0,0,0,.35)}
+nav a{background:linear-gradient(var(--gold),var(--gold)) left bottom/0 2px no-repeat;transition:background-size .3s}nav a:hover,nav a[aria-current]{background-size:100% 2px}
+.hero{background:radial-gradient(ellipse at 78% 35%,#6B2434,var(--navy) 62%);padding:80px 0}.hero p{color:#E4D3CB}
+.hero h1{font-size:clamp(40px,6vw,70px);line-height:1.08}
+.s{padding-top:72px;padding-bottom:72px}
+.btn{position:relative;overflow:hidden;border-radius:3px;transition:transform .2s}.btn:hover{transform:translateY(-2px)}
+.btn.g::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);transition:left .6s}.btn.g:hover::after{left:130%}
+.catc,.pc,.card{transition:transform .35s,box-shadow .35s,border-color .35s}.catc:hover,.pc:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(53,16,26,.18);border-color:var(--gold)}
+.pc .im img,.pc .im svg{transition:transform .6s}.pc:hover .im img,.pc:hover .im svg{transform:scale(1.08) rotate(-3deg)}
+.view.on{animation:vin .5s ease both}@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.hg>div:first-child>*{animation:vin .8s ease both}.hg h1{animation-delay:.1s!important}.hg p{animation-delay:.25s!important}.hg .btn{animation-delay:.4s!important}
+.rv{opacity:0;transform:translateY(36px)}.rv.in{opacity:1;transform:none;transition:opacity .8s,transform .8s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="setup" hidden role="status"></div>
+<header><div class="w">
+  <a class="logo" href="#home"><i></i><span id="brand">Sahkar</span></a>
+  <nav aria-label="Main"><a href="#home">Home</a><a href="#rates">Live rates</a><a href="#shop">Coins &amp; bars</a><a href="#sell">Sell to us</a><a href="#dealer">Dealers</a><a href="#about">About</a><a href="#contact">Contact</a><select id="lang" aria-label="Language" style="background:#1B2650;color:#EEF0F4;border:1px solid #3A4A85;border-radius:4px;padding:3px 6px;font:inherit;font-size:14px"><option value="en">English</option><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option></select></nav>
+</div></header>
+
+<main>
+<div class="view" id="v-home">
+  <div class="hero"><div class="w">
+    <div class="hg"><div>
+      <span class="live" id="mkt"><i></i> Live rates</span>
+      <h1>Pure gold and silver, at today’s rate</h1>
+      <p>Coins and bars priced from the live market. Choose yours and order on WhatsApp.</p>
+      <a class="btn g" href="#shop">Buy coins and bars</a> <a class="btn o" href="#sell">Sell to us</a>
+      <ul class="ticks"><li>Rates refresh every 30 seconds</li><li>Order on WhatsApp</li><li>Buy-back available</li></ul></div>
+      <div class="stage" id="stage" aria-hidden="true"><div class="halo"></div><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i><i class="sp"></i>
+        <div class="floatw"><div class="tilt" id="coin"><div class="cspin" id="cspin"><div class="face" id="cface"></div><div class="face bk" id="cback"></div></div></div></div><div class="cshadow"></div></div></div>
+    <div class="tick" id="tick"></div><div class="stat" id="stat1"></div>
+  </div></div>
+  <div class="marq" role="marquee" aria-label="Live rate ticker"><div class="mt" id="mt"></div></div>
+
+  <section class="s"><div class="w"><h2 class="t">Shop by metal</h2><p class="lead">Coins and bars in popular weights. Prices follow the live rate.</p>
+    <div class="cats">
+      <a class="catc" href="#shop" data-cat="gold"><span class="ca" id="ca_gold"></span><h3>Gold</h3><p>999 bars and 995 coins</p><span class="pp" id="cc_gold">—</span><span class="go">Shop gold →</span></a>
+      <a class="catc" href="#shop" data-cat="silver"><span class="ca" id="ca_silver"></span><h3>Silver</h3><p>999 coins and bars up to 1 kg</p><span class="pp" id="cc_silver">—</span><span class="go">Shop silver →</span></a>
+      <a class="catc" href="#shop" data-cat="platinum"><span class="ca" id="ca_platinum"></span><h3>Platinum</h3><p>999 platinum bars</p><span class="pp" id="cc_platinum">—</span><span class="go">Shop platinum →</span></a>
+    </div></div></section>
+
+  
+
+  
+
+  <section class="s alt" hidden><div class="w"><div class="grid" style="margin-top:0">
+    <div class="card"><h3>Rate in your state</h3><p class="note" style="margin-bottom:12px">Gold rate for any state or union territory.</p><label>State / UT<select id="hs_s"></select></label><div class="cres" id="hs_out"></div><p style="margin:10px 0 0"><a href="#rates" style="color:var(--brass);font-weight:600">All states →</a></p></div>
+    <a class="card qlink" href="#dealer"><h3>Dealer zone</h3><p>Special dealer rates, a downloadable price list and your order history.</p></a>
+    <a class="card qlink" href="#track"><h3>Track your order</h3><p>Enter your order ID and mobile number to see its status.</p></a>
+    <a class="card qlink" href="#sell"><h3>Sell to us</h3><p>See our buying rates and get an instant estimate.</p></a>
+  </div></div></section>
+
+  <section class="s" id="featsec" hidden><div class="w"><h2 class="t">Featured products</h2><div class="pg" id="feat" style="margin-top:20px"></div><p style="margin-top:18px"><a class="btn d" href="#shop">See all products</a></p></div></section>
+
+  <section class="s alt"><div class="w"><h2 class="t">Why Sahkar</h2><div class="why">
+    <a href="#rates"><i>⚡</i><b>Live market rates</b><span>Prices come from international rates converted to rupees and refresh every 30 seconds.</span></a>
+    <a href="#shop"><i>%</i><b>Clear pricing</b><span>You see the rate, the GST and the final amount before you order. No hidden steps.</span></a>
+    <a href="#sell"><i>↺</i><b>Buy-back</b><span>Sell your coins and bars back to us at our buy-back rate.</span></a>
+    <a href="#contact"><i>✆</i><b>Order on WhatsApp</b><span>Pick a product and your order message is ready. We confirm price and delivery with you.</span></a>
+    <a href="#track"><i>➜</i><b>Track your order</b><span>Use your order ID and mobile number to see where your order is.</span></a>
+    <a href="#dealer"><i>★</i><b>Dealer rates</b><span>Jewellers and dealers get a special rate with their dealer code.</span></a></div></div></section>
+
+  <section class="s"><div class="w"><h2 class="t">How it works</h2>
+    <div class="steps"><a href="#rates"><i>1</i><b>Check the live rate</b><span class="note">Rates are shown before GST and update automatically.</span></a><a href="#shop"><i>2</i><b>Choose your product</b><span class="note">Coins and bars in different weights, with the price calculated live.</span></a><a href="#shop"><i>3</i><b>Send your order</b><span class="note">Your order opens on WhatsApp. We confirm the final price, KYC and delivery with you.</span></a></div></div></section>
+
+  
+
+  
+</div>
+
+<div class="view" id="v-rates">
+  <div class="pagehead"><div class="w"><h1>Live rates</h1><p>Gold, silver and platinum price in India, in rupees.</p></div></div>
+  <section class="s"><div class="w">
+    <p class="note"><b>Note:</b> Reference rates only. For wholesale bulk buying, contact us.</p>
+    <div class="panel"><div class="rtop"><div class="tabs" id="rtabs" style="margin:0"></div><label>State / UT <select id="city"></select></label></div>
+      <div class="ptl" id="ptl"></div><p class="note" id="stnote" style="margin:10px 0 0"></p></div>
+    <div id="chart" style="margin-top:14px"></div><p class="note" id="stat2" style="margin-top:12px"></p>
+    <h2 class="t" style="margin-top:28px;font-size:26px">Rates in every state and UT</h2><p class="note" id="gridttl"></p>
+    <label style="max-width:320px">Find a state<input id="st_q" placeholder="Type a state name"></label>
+    <div class="cgrid" id="cgrid"></div>
+    <h2 class="t" style="font-size:30px">Get your answers</h2><div id="faq"></div>
+    <h2 class="t" style="font-size:26px;margin-top:30px">Rate alert</h2><p class="note">Tell us your target price. We will contact you when the rate reaches it.</p>
+    <div class="card" style="max-width:560px"><div class="cform"><label>Metal<select id="al_m"><option value="gold">Gold (per 10 g)</option><option value="silver">Silver (per kg)</option><option value="platinum">Platinum (per 10 g)</option></select></label>
+      <label>Alert me when price is<select id="al_d"><option value="below">at or below</option><option value="above">at or above</option></select></label>
+      <label>Target price (₹)<input id="al_t" type="number" min="1" step="any"></label><label>Your name<input id="al_n" maxlength="60"></label><label>Mobile number<input id="al_p" inputmode="tel"></label>
+      <button class="btn g" id="al_go" type="button">Set alert</button><p class="note" id="al_m2" role="status"></p></div></div>
+    <p class="note" id="how"></p></div></section>
+</div>
+
+<div class="view" id="v-shop">
+  <div class="pagehead"><div class="w"><h1>Coins and bars</h1><p>Prices are calculated live from today’s rate. Tap Order to send your request on WhatsApp.</p></div></div>
+  <section class="s"><div class="w"><div class="tabs" id="tabs"></div><div class="pg" id="pg"></div><p class="note" id="stat3"></p></div></section>
+</div>
+
+<div class="view" id="v-product"><section class="s"><div class="w" id="pdp"></div></section></div>
+
+<div class="view" id="v-sell">
+  <div class="pagehead"><div class="w"><h1>Sell to us</h1><p>We buy gold, silver and platinum. See our buying rates and estimate what you will get.</p></div></div>
+  <section class="s"><div class="w two">
+    <div class="card"><h2 style="font-size:24px;margin-bottom:6px">Today’s buying rates</h2><p class="note" style="margin-bottom:10px">Rates per gram for each purity. Our own coins and bars are bought at these rates. Old jewellery and scrap have a melting loss and a testing fee (see the estimate).</p>
+      <div class="sc"><table><thead><tr><th>Metal and purity</th><th>Per gram</th><th>Per 10 g / kg</th></tr></thead><tbody id="brt"></tbody></table></div><p class="note" id="stat4" style="margin-top:8px"></p></div>
+    <div class="card"><h2 style="font-size:24px;margin-bottom:10px">Estimate your payout</h2>
+      <label>Metal<select id="cm"><option value="gold">Gold</option><option value="silver">Silver</option><option value="platinum">Platinum</option></select></label>
+      <label>Purity<select id="cp"></select></label>
+      <label>What are you selling?<select id="cc"><option value="bar">Coin or bar (original)</option><option value="scrap">Old jewellery or scrap</option></select></label>
+      <label>Weight (grams)<input id="cg" type="number" min="0" step="0.01" value="10"></label>
+      <div class="out" id="co">…</div><div class="cres" id="cn"></div>
+      <p class="note">This is an estimate. The final amount depends on the purity we test and the weight on our scale. <a id="sellbtn" href="#contact" style="color:var(--brass);font-weight:600">Talk to us →</a></p></div></div></section>
+  <section class="s alt"><div class="w"><h2 class="t" style="font-size:28px">Send us a sell request</h2><p class="lead">Share what you want to sell. A photo helps. We will call you with an offer.</p>
+    <div class="card" style="max-width:600px;margin-top:18px"><div class="cform"><label>Metal<select id="sr_m"><option value="gold">Gold</option><option value="silver">Silver</option><option value="platinum">Platinum</option></select></label>
+      <label>Approx. weight (grams)<input id="sr_w" type="number" min="0" step="any"></label><label>Purity, if known<input id="sr_pu" maxlength="10" placeholder="e.g. 22K or 916"></label>
+      <label>Your name<input id="sr_n" maxlength="80"></label><label>Mobile number<input id="sr_p" inputmode="tel"></label><label>City<input id="sr_c" maxlength="80"></label>
+      <label>Photo (optional, JPG/PNG/WEBP, max 3 MB)<input id="sr_f" type="file" accept="image/jpeg,image/png,image/webp"></label><label>Note<input id="sr_no" maxlength="300"></label>
+      <button class="btn g" id="sr_go" type="button">Send request</button><p class="note" id="sr_msg" role="status"></p></div></div></div></section>
+</div>
+
+<div class="view" id="v-calc"><div class="pagehead"><div class="w"><h1>Calculators</h1><p>Simple tools for buying, selling and planning.</p></div></div>
+  <section class="s"><div class="w"><div class="calcs" style="margin-top:0">
+    <a class="calcc" href="#calc-price"><i>₹</i><b>Price calculator</b><span>→</span></a>
+    <a class="calcc" href="#calc-jewel"><i>◈</i><b>Jewellery calculator</b><span>→</span></a>
+    <a class="calcc" href="#calc-unit"><i>⇄</i><b>Weight converter</b><span>→</span></a>
+    <a class="calcc" href="#calc-plan"><i>▤</i><b>Gold savings planner</b><span>→</span></a></div></div></section></div>
+
+<div class="view" id="v-calc-price"><div class="pagehead"><div class="w"><p class="crumbs" style="color:#C9D1EA"><a href="#calc" style="color:var(--gold)">← All calculators</a></p><h1>Price calculator</h1><p>What will it cost today, and what would we pay back?</p></div></div>
+  <section class="s"><div class="w"><div class="card" style="max-width:640px"><label>Metal<select id="pc_m"><option value="gold">Gold</option><option value="silver">Silver</option><option value="platinum">Platinum</option></select></label><label>Purity<select id="pc_p"></select></label><label>Weight (grams)<input id="pc_g" type="number" min="0" step="0.01" value="10"></label><div class="cres" id="pc_out"></div><p class="note">Based on the live rate. Product prices on the shop may include making charges.</p></div></div></section></div>
+
+<div class="view" id="v-calc-jewel"><div class="pagehead"><div class="w"><p class="crumbs" style="color:#C9D1EA"><a href="#calc" style="color:var(--gold)">← All calculators</a></p><h1>Jewellery calculator</h1><p>Estimate the price of a jewellery piece with wastage and making charges.</p></div></div>
+  <section class="s"><div class="w"><div class="card" style="max-width:640px"><label>Weight (grams)<input id="j_w" type="number" min="0" step="0.01" value="10"></label>
+      <label>Gold purity<select id="j_k"><option value="24">24K</option><option value="22" selected>22K</option><option value="18">18K</option><option value="14">14K</option></select></label>
+      <label>Wastage (%)<input id="j_wa" type="number" min="0" step="0.1" value="0"></label>
+      <label>Making charge type<select id="j_mt"><option value="g">₹ per gram</option><option value="p">% of gold value</option></select></label>
+      <label>Making charge<input id="j_mv" type="number" min="0" step="0.1" value="0"></label>
+      <label>GST on making (%)<input id="j_mg" type="number" min="0" step="0.1" value="5"></label>
+      <div class="cres" id="j_out"></div><p class="note">Making charge GST rate may differ. Confirm with your CA.</p></div></div></section></div>
+
+<div class="view" id="v-calc-unit"><div class="pagehead"><div class="w"><p class="crumbs" style="color:#C9D1EA"><a href="#calc" style="color:var(--gold)">← All calculators</a></p><h1>Weight converter</h1><p>Gram, kilogram, tola, troy ounce and masha.</p></div></div>
+  <section class="s"><div class="w"><div class="card" style="max-width:640px"><label>Value<input id="u_v" type="number" min="0" step="any" value="1"></label>
+      <label>Unit<select id="u_u"><option value="1">Gram</option><option value="1000">Kilogram</option><option value="11.6638" selected>Tola</option><option value="31.1035">Troy ounce</option><option value="0.97198">Masha</option></select></label>
+      <div class="cres" id="u_out"></div></div></div></section></div>
+
+<div class="view" id="v-calc-plan"><div class="pagehead"><div class="w"><p class="crumbs" style="color:#C9D1EA"><a href="#calc" style="color:var(--gold)">← All calculators</a></p><h1>Gold savings planner</h1><p>Plan a monthly purchase and see how many grams you could build.</p></div></div>
+  <section class="s"><div class="w"><div class="card" style="max-width:640px"><label>Metal<select id="pl_m"><option value="gold">Gold</option><option value="silver">Silver</option><option value="platinum">Platinum</option></select></label>
+      <label>Amount you can save each month (₹)<input id="pl_a" type="number" min="0" step="100" value="5000"></label>
+      <label>For how many months<input id="pl_n" type="number" min="1" step="1" value="12"></label>
+      <div class="cres" id="pl_out"></div><p class="note">This uses today’s rate and shows what happens if the average price is 10% higher or lower. It is not a prediction. Prices go up and down.</p></div></div></section></div>
+
+<div class="view" id="v-dealer"><div class="pagehead"><div class="w"><h1>Dealer and jeweller zone</h1><p>Special rates, a price list you can download and your order history.</p></div></div>
+  <section class="s"><div class="w" id="dz"></div></section></div>
+
+<div class="view" id="v-track">
+  <div class="pagehead"><div class="w"><h1>Track your order</h1><p>Enter your order ID and the mobile number you used.</p></div></div>
+  <section class="s"><div class="w"><div class="card" style="max-width:520px">
+    <label>Order ID<input id="t_id" autocomplete="off"></label><label>Mobile number<input id="t_ph" inputmode="tel"></label>
+    <button class="btn g" id="t_go" type="button">Track</button><div id="t_out" style="margin-top:14px"></div></div></div></section>
+</div>
+
+<div class="view" id="v-about">
+  <div class="pagehead"><div class="w"><h1>About us</h1><p id="ab_year" hidden></p><p>Who we are and how we work.</p></div></div>
+  <section class="s"><div class="w abx"><div id="ab_story"></div><div><p class="mq" id="ab_mission"></p></div></div></section>
+  <section class="s alt"><div class="w"><h2 class="t">How we work</h2><div class="steps">
+    <div><i>1</i><b>We follow the market</b><span class="note">Our prices start from the international gold, silver and platinum rates, refreshed every 30 seconds.</span></div>
+    <div><i>2</i><b>We show the working</b><span class="note">Every price on the home page is split into rate, duty, our margin and GST, so nothing is hidden.</span></div>
+    <div><i>3</i><b>We confirm with you</b><span class="note">Orders are confirmed on WhatsApp or phone with the final price, KYC and delivery details.</span></div>
+    <div><i>4</i><b>We buy back</b><span class="note">You can sell your coins and bars back to us at a published buy-back rate.</span></div></div></div></section>
+  <section class="s"><div class="w"><h2 class="t">How we price</h2><p class="lead" id="ab_calc"></p>
+    <div class="why" style="margin-top:22px"><div><i>⚡</i><b>Live rates</b><span>Market-linked and refreshed all day.</span></div><div><i>%</i><b>Clear pricing</b><span>Rate, charges and GST shown separately.</span></div><div><i>▤</i><b>Proper bills</b><span>GST invoice for every sale.</span></div><div><i>↺</i><b>Buy-back</b><span>A published rate for selling back.</span></div><div><i>➜</i><b>Order tracking</b><span>Follow your order with its ID.</span></div><div><i>🔒</i><b>Your data</b><span>Used only to process your order and contact you.</span></div></div></div></section>
+  <section class="s alt"><div class="w"><div class="cta2"><div><h3>Ready to buy?</h3><p>Browse coins and bars at today’s live price.</p><a class="btn g" href="#shop">Shop now</a></div><div><h3>Have a question?</h3><p>Talk to us on WhatsApp or send a message.</p><a class="btn d" href="#contact">Contact us</a></div></div></div></section>
+</div>
+
+<div class="view" id="v-contact">
+  <div class="pagehead"><div class="w"><h1>Contact us</h1><p>Trading queries, orders, selling and dealer enquiries. We reply as soon as we can.</p></div></div>
+  <section class="s"><div class="w"><div class="ccards" id="ccards"></div><div id="csoc" class="soc"></div></div></section>
+  <section class="s alt"><div class="w two"><div><h2 class="t">Send us a message</h2><p class="lead">Write to us and we will get back to you on your mobile number or email.</p></div>
+    <div class="card"><div class="cform"><label>Your name<input id="cf_name" maxlength="80"></label><label>Mobile number<input id="cf_phone" inputmode="tel"></label><label>Email (optional)<input id="cf_email" type="email"></label><label>Message<textarea id="cf_msg" rows="4" maxlength="1000"></textarea></label>
+      <button class="btn g" id="cf_go" type="button">Send message</button><p class="note" id="cf_m" role="status"></p></div></div></div></section>
+</div>
+
+<div class="view" id="v-policies">
+  <div class="pagehead"><div class="w"><h1>Policies</h1><p>Please read before you order. Have these checked by your lawyer or CA before launch.</p></div></div>
+  <section class="s"><div class="w pol">
+    <h3>Prices and rates</h3><p>Rates shown are indicative and based on international market prices converted to rupees, plus import duty and our premium. They change continuously. The final price is the one we confirm to you on WhatsApp or phone. A confirmed quote is valid for the time we state.</p>
+    <h3>GST and invoice</h3><p>Rates are shown before GST unless stated. GST at the prevailing rate is added on the invoice. A GST invoice is issued for every sale.</p>
+    <h3>KYC</h3><p>We may ask for ID and PAN before we complete a sale, as required by law. We may refuse or cancel an order if KYC is not completed.</p>
+    <h3>Payment and delivery</h3><p>We accept payment by bank transfer. Delivery starts after payment is received and confirmed. Please check the package for tampering before accepting delivery.</p>
+    <h3>Returns and buy-back</h3><p>Coins and bars are not returnable once delivered. We buy back products at our prevailing buy-back rate, subject to purity testing.</p>
+    <h3>Privacy</h3><p>We use the details you share only to process your order and contact you. We do not sell your data.</p>
+    <h3>Grievances</h3><p>For any complaint, contact us using the details on the Contact page.</p>
+  </div></section>
+</div>
+</main>
+
+<dialog id="od"><form method="dialog" id="of"><h3 id="odt" style="margin-bottom:6px">Order</h3><p class="note" id="odp"></p><p class="note" id="otm" style="color:var(--brass);font-weight:600"></p>
+  <label>Quantity<input id="oq" type="number" min="1" value="1" required></label><label>Your name<input id="on" required autocomplete="name" maxlength="80"></label>
+  <label>Mobile number<input id="op" required inputmode="tel" autocomplete="tel" maxlength="20"></label><label>City<input id="oc" required autocomplete="address-level2" maxlength="80"></label>
+  <label>State<select id="os"></select></label><p class="note" id="opan"></p>
+  <div style="display:flex;gap:10px"><button class="btn g" type="submit">Send on WhatsApp</button><button class="btn d" type="button" id="ox">Cancel</button></div></form></dialog>
+<a id="fab" class="fab" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" hidden>✆</a><div id="toast" role="status"></div>
+<footer><div class="w"><span><span id="fl"></span> · <a href="#policies" style="color:#B5BFDA">Policies</a> · <a href="/gold-rate-today" style="color:#B5BFDA">Gold rate by state</a> · <a href="#dealer" style="color:#B5BFDA">Dealer login</a></span><span>Rates are indicative. Trading in precious metals carries price risk.</span></div></footer>
+
+<script>
+const $=id=>document.getElementById(id),IN=n=>Math.round(n).toLocaleString('en-IN'),G=(n,d)=>(+n||0).toLocaleString('en-IN',{maximumFractionDigits:d||0});
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):'';const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+let S={settings:{gstRate:.03,name:'Sahkar'},states:[],products:[],duty:{gold:.15},formula:{roundTo:1,buyback:{gold:{},silver:{},platinum:{}}}},R=null,T=0,err='',cat='gold',rtab='gold',cur=null,curPid=null,skel=0,bdM='gold';
+let stateName=localStorage.getItem('st')||'Delhi';
+const api=async(u,o)=>{const r=await fetch(u,o);let b=null;try{b=await r.json()}catch(e){}if(!r.ok){const e=new Error((b&&b.error)||r.status);e.status=r.status;throw e}return b};
+const per={gold:10,silver:1000,platinum:10},unit={gold:'10 g',silver:'1 kg',platinum:'10 g'},nm={gold:'Gold 999',silver:'Silver 999',platinum:'Platinum 999'};
+const live=()=>R&&R.ok&&R.fresh&&Date.now()-T<5*60000;
+const sell=m=>R[m].sell,buy=m=>R[m].buy,adjG=n=>(R&&R.states&&+R.states[n])||0,adjS=n=>(R&&R.statesSilver&&+R.statesSilver[n])||0;
+const wt=w=>w>=1000?w/1000+' kg':w+' g',gst=()=>+S.settings.gstRate||0;
+const rndP=v=>{const t=(R&&R.roundTo)||1;return Math.round(v/t)*t};
+const price=p=>p.priceMode==='fixed'?+p.fixedPrice:rndP((p.type==='coin'?R[p.metal].sellCoin:R[p.metal].sellBar)*p.weight*p.purity/999+(+p.making||0)+(p.type==='coin'?R[p.metal].pieceCoin:R[p.metal].pieceBar));
+const canPrice=p=>p.priceMode==='fixed'||live();
+const dealerHdr=()=>{const t=sessionStorage.getItem('dtk');return t?{'X-Dealer':t}:{}};
+const chgTxt=m=>{const c=R&&R.ok&&R.change&&R.change[m];return c==null?'':`<span class="chg ${c>=0?'up':'dn'}">${c>=0?'▲':'▼'} ${Math.abs(c).toFixed(2)}%</span>`};
+let toastT=0;function toast(m,ms){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms||5500)}
+
+async function loadSite(){try{S=await api('/api/site');info();fillStates();if(location.hash.startsWith('#p-')&&!$('pdp').dataset.ok)renderProduct(location.hash.slice(3))}catch(e){}paint()}
+function fillStates(){['city','hs_s','os'].forEach(id=>{const e=$(id);if(e&&!e.options.length&&S.states.length){S.states.forEach(n=>{const o=document.createElement('option');o.value=o.textContent=n;e.appendChild(o)});e.value=stateName}})}
+async function loadRates(){try{R=await api('/api/rates',{headers:dealerHdr()});T=Date.now();err=R.ok?'':'Live rate is not available right now.';
+  if(sessionStorage.getItem('dtk')&&R.ok&&!R.dealer){sessionStorage.removeItem('dtk');sessionStorage.removeItem('dnm');dealerBar()}}catch(e){err='Live rate is not available right now.'}paint()}
+function status(){if(!R||!R.ok)return err||'Loading live rates…';const t=new Date(R.ts).toLocaleTimeString('en-IN');let s=(live()?'Updated ':'Rate is old, last updated ')+t+(R.mode==='manual'?' · Rate set by us':' · International spot × USD/INR + import duty');
+  if(R.market&&!R.market.open&&R.mode!=='manual')s+=' · International market is closed (weekend), showing the last close';return s+(err?' · '+err:'')}
+function paint(){
+  ['stat1','stat2','stat3','stat4'].forEach(i=>{const e=$(i);if(e)e.textContent=status()});
+  const ok=live();
+  $('tick').innerHTML=['gold','silver','platinum'].map(m=>`<div class="tk"><small>${nm[m]} per ${unit[m]} ${chgTxt(m)}</small><b>${ok?'₹ '+IN(sell(m)*per[m]):'—'}</b><span>${ok?'₹ '+IN(sell(m))+' per gram · Buy-back ₹ '+IN(buy(m)*per[m]):'Rate unavailable'}</span></div>`).join('');
+  const mk=$('mkt'),closed=R&&R.ok&&R.market&&!R.market.open&&R.mode!=='manual';mk.className='live'+(closed?' off':'');mk.innerHTML='<i></i> '+(closed?'Market closed · last close rate':'Live rates');
+  rates();shop();feat();homeRender();sellRender();jcalc();pcalc();plan();updateProduct();dealerRates();
+}
+function art(m,t,w){
+  const f={gold:'#F4D77E',silver:'#E4E8F0',platinum:'#D6DCE8'}[m],s={gold:'#7A5410',silver:'#7B8394',platinum:'#5F6A7C'}[m];
+  const sh=t==='coin'?`<circle cx="50" cy="55" r="30" fill="${f}" stroke="${s}" stroke-width="2"/><circle cx="50" cy="55" r="22" fill="none" stroke="${s}" stroke-opacity=".5"/>`:`<path d="M22 76l8-34h40l8 34z" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 100 110" aria-hidden="true">${sh}<text x="50" y="${t==='coin'?59:66}" text-anchor="middle" font-size="12" font-weight="700" fill="${s}">${esc(wt(w))}</text></svg>`;
+}
+function card(p){
+  const ok=canPrice(p),v=ok?price(p):0,img=p.image?`<img src="/uploads/${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`:art(p.metal,p.type,p.weight);
+  const can=ok&&p.inStock&&S.settings.whatsapp;
+  return `<div class="pc" data-go="${esc(p.id)}"><a class="im" href="#p-${esc(p.id)}" aria-label="${esc(p.name)}">${img}</a><div class="tx"><small>${esc(p.metal)} ${esc(p.type)} · ${esc(p.purity)}</small><a class="pn" href="#p-${esc(p.id)}"><b>${esc(p.name)}</b></a>${p.desc?`<span class="desc">${esc(p.desc)}</span>`:''}
+    ${p.left?`<small class="bad">Only ${p.left} left</small>`:''}<div class="pr">${ok?'₹ '+IN(v*(1+gst())):'—'}</div><small>${ok?'₹ '+IN(v)+' + '+Math.round(gst()*1000)/10+'% GST':'Rate unavailable'}</small>
+    <div class="pbtns"><a class="btn d" href="#p-${esc(p.id)}">Details</a><button class="btn g" data-id="${esc(p.id)}" ${can?'':'disabled'}>${p.inStock?'Order':'Out of stock'}</button></div></div></div>`;
+}
+function shop(){
+  $('tabs').innerHTML=['gold','silver','platinum'].map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===cat}">${cap(m)}</button>`).join('');
+  const L=S.products.filter(p=>p.metal===cat);
+  $('pg').innerHTML=L.length?L.map(card).join(''):'<p class="note">No products in this section yet.</p>';
+}
+function feat(){const L=S.products.filter(p=>p.featured).slice(0,4);$('featsec').hidden=!L.length;$('feat').innerHTML=L.map(card).join('')}
+
+/* ---------- product detail ---------- */
+function renderProduct(id){
+  const p=S.products.find(x=>x.id===id),box=$('pdp');curPid=null;
+  if(!p){box.dataset.ok='';box.innerHTML=S.products.length?'<div class="card"><h2>Product not found</h2><p><a href="#shop" style="color:var(--brass)">Back to the shop</a></p></div>':'<p class="note">Loading product…</p>';return}
+  curPid=id;box.dataset.ok='1';document.title=p.name+' | '+(S.settings.name||'Sahkar');
+  const imgs=p.images&&p.images.length?p.images:[],main=imgs.length?`<img src="/uploads/${esc(imgs[0])}" alt="${esc(p.name)}" id="pimg">`:art(p.metal,p.type,p.weight);
+  const th=imgs.length>1?`<div class="pthumbs">${imgs.map((x,i)=>`<button type="button" data-im="${esc(x)}" aria-pressed="${i===0}" aria-label="Photo ${i+1}"><img src="/uploads/${esc(x)}" alt=""></button>`).join('')}</div>`:'';
+  const rel=S.products.filter(x=>x.metal===p.metal&&x.id!==p.id).slice(0,4);
+  box.innerHTML=`<p class="crumbs"><a href="#home">Home</a> / <a href="#shop" data-cat="${esc(p.metal)}">${cap(p.metal)}</a> / ${esc(p.name)}</p>
+   <div class="pd"><div><div class="pmain" id="pmain">${main}</div>${th}</div>
+   <div class="pinfo"><span class="tag" style="display:inline-block;padding:2px 10px;border:1px solid var(--ln);border-radius:12px;font-size:13px">${esc(p.metal)} ${esc(p.type)} · ${esc(p.purity)}</span><h1>${esc(p.name)}</h1>${p.desc?`<p class="lead">${esc(p.desc)}</p>`:''}
+    <div id="pprice"></div>
+    <div class="pbuy"><label>Quantity<input id="pq" type="number" min="1" value="1"></label><button class="btn g" id="pbuy" type="button">Order now</button> <a class="btn d" href="#sell">Sell back to us</a></div>
+    <ul class="pfacts"><li>Purity: <b>${esc(p.purity)}</b></li><li>Weight: <b>${esc(wt(p.weight))}</b></li><li>Type: <b>${esc(p.type)}</b></li><li>Stock: <b>${p.inStock?(p.left?'Only '+p.left+' left':'Available'):'Out of stock'}</b></li></ul>
+    <p class="note">We confirm the final price, KYC and delivery with you on WhatsApp. Please check the package for tampering before accepting delivery.</p></div></div>
+   ${p.details?`<div class="card" style="margin-top:26px"><h3>About this product</h3><p id="pdet" style="white-space:pre-line"></p></div>`:''}
+   ${rel.length?`<h3 style="margin:30px 0 0">More ${esc(p.metal)} products</h3><div class="pg" style="margin-top:14px">${rel.map(card).join('')}</div>`:''}`;
+  if(p.details)$('pdet').textContent=p.details;
+  updateProduct();
+}
+function updateProduct(){
+  const p=curPid&&S.products.find(x=>x.id===curPid),el=$('pprice');if(!p||!el)return;
+  const ok=canPrice(p),btn=$('pbuy');if(btn)btn.disabled=!(ok&&p.inStock&&S.settings.whatsapp);
+  if(!ok){el.innerHTML='<p class="note">Live rate is not available right now. Please check again in a moment.</p>';return}
+  const g=gst(),ex=price(p),tot=ex*(1+g);let rows='';
+  if(p.priceMode==='fixed')rows=`<tr><td>Price (before GST)</td><td>₹ ${G(ex,2)}</td></tr>`;
+  else{const m=R[p.metal],sg=p.type==='coin'?m.sellCoin:m.sellBar,mv=sg*p.weight*p.purity/999,pl=p.type==='coin'?m.pieceCoinLines:m.pieceBarLines,pc=p.type==='coin'?m.pieceCoin:m.pieceBar,rd=ex-(mv+(+p.making||0)+pc);
+    rows=`<tr><td>Metal value at today’s rate</td><td>₹ ${G(mv,2)}</td></tr>`+((+p.making)?`<tr><td>Making charge</td><td>₹ ${G(p.making,2)}</td></tr>`:'')+(pl||[]).map(l=>`<tr><td>${esc(l.label)}</td><td>₹ ${G(l.amt,2)}</td></tr>`).join('')+(Math.abs(rd)>.004?`<tr><td>Rounding</td><td>₹ ${G(rd,2)}</td></tr>`:'')+`<tr><td>Price before GST</td><td>₹ ${G(ex,2)}</td></tr>`}
+  rows+=`<tr><td>GST (${Math.round(g*1000)/10}%)</td><td>₹ ${G(ex*g,2)}</td></tr>`;
+  const bb=p.priceMode==='fixed'?0:buy(p.metal)*p.weight*p.purity/999;
+  el.innerHTML=`<div class="pbig">₹ ${IN(tot)}</div><p class="note" style="margin:2px 0 8px">per piece, GST included${R.dealer?` · dealer rate for ${esc(R.dealer)}`:''}</p><table class="ptab"><tbody>${rows}</tbody></table>${bb?`<p class="note">If you sell it back to us today: about <b>₹ ${IN(bb)}</b> (coins and bars in original pack, after purity check).</p>`:''}`;
+}
+
+/* ---------- state rates ---------- */
+const KT={gold:[['24K Gold',1],['22K Gold',.916],['18K Gold',.75]],silver:[['Silver 999',1],['Silver 925',.925]],platinum:[['Platinum 999',1]]};
+function setState(n){stateName=n;localStorage.setItem('st',n);['city','hs_s'].forEach(i=>{const e=$(i);if(e)e.value=n});skel=Date.now()+420;rates();homeRender();setTimeout(()=>{rates();homeRender()},440)}
+function rates(){
+  $('rtabs').innerHTML=['gold','silver','platinum'].map(m=>`<button type="button" data-r="${m}" aria-pressed="${m===rtab}">${cap(m)}</button>`).join('');
+  const ok=live(),load=Date.now()<skel,aG=ok?adjG(stateName):0,aS=ok?adjS(stateName):0,a=rtab==='gold'?aG/10:rtab==='silver'?aS/1000:0;
+  $('ptl').innerHTML=KT[rtab].map(([n,f])=>{const g=ok?(sell(rtab)+a)*f:0,v=ok&&!load;
+    return `<div class="pt${load?' skel':''}"><small>${n} · ${esc(stateName)} / g ${chgTxt(rtab)}</small><b>${v?'₹'+G(g):'—'}</b><span>${v?(rtab==='silver'?'₹ '+G(g*1000)+' per kg':'₹ '+G(g*10)+' per 10 g'):(ok?'Loading…':'Rate unavailable')}</span></div>`}).join('');
+  const adj=rtab==='gold'?aG:rtab==='silver'?aS:0,u=rtab==='silver'?'per kg':'per 10 g';
+  $('stnote').textContent=!ok?'':rtab==='platinum'?'Platinum has one rate for all states.':adj?`${stateName}: ₹${G(Math.abs(adj))} ${adj>0?'above':'below'} the national rate ${u}.`:`${stateName}: same as the national reference rate.`;
+  $('gridttl').textContent=rtab==='gold'?'Gold 24K per 10 g, excluding GST. Tap a state to see its rates above.':rtab==='silver'?'Silver per kg, excluding GST. Tap a state to see its rates above.':'Platinum per 10 g, excluding GST (same in all states).';
+  const q=($('st_q').value||'').toLowerCase();
+  $('cgrid').innerHTML=S.states.filter(n=>n.toLowerCase().includes(q)).map(n=>{const ad=ok?(rtab==='gold'?adjG(n):rtab==='silver'?adjS(n):0):0,v=ok?(rtab==='silver'?sell('silver')*1000+ad:sell(rtab)*10+ad):0;
+    return `<button type="button" class="sc2${n===stateName?' on':''}" data-state="${esc(n)}"><small>${esc(n)}</small><b>${ok?'₹'+G(v):'—'}</b>${ad?`<em class="${ad>0?'up':'dn'}">${ad>0?'+':'−'}₹${G(Math.abs(ad))} vs national</em>`:''}</button>`}).join('')||'<p class="note">No state found.</p>';
+  const g24=ok?sell('gold')+aG/10:0,tola=11.6638,N='Live rate is not available right now.';
+  const faq=[
+   ['What is the 22 karat gold price today in '+stateName+'?',ok?`22K gold is ₹${G(g24*.916)} per gram today (excluding GST). The rate follows international bullion prices, the dollar-rupee rate and local market conditions.`:N],
+   ['How much does 24 karat gold cost today in '+stateName+'?',ok?`24K (999) gold is ₹${G(g24)} per gram, or ₹${G(g24*10)} per 10 grams, excluding GST.`:N],
+   ['Is gold purchase subject to GST?',`Yes. GST at ${Math.round(gst()*1000)/10}% applies on gold coins and bars. It is added on the invoice. Making charges on jewellery are taxed separately.`],
+   ['How much does 1 tola of gold cost?',ok?`1 tola is about 11.66 grams. 24K: ₹${G(g24*tola)}. 22K: ₹${G(g24*.916*tola)} (excluding GST).`:N],
+   ['What documents are needed to buy?','PAN and a government photo ID are usually required, as per KYC rules. We confirm the exact documents when you place an order.'],
+   ['What purity do we offer?','Gold bars in 999 purity and gold coins in 995 purity. Silver and platinum in 999 purity.'],
+   ['How is the rate calculated?','International spot price converted to rupees, plus import duty and our margin.']];
+  const open=[...$('faq').querySelectorAll('details')].map(d=>d.open);
+  $('faq').innerHTML=faq.map(()=>'<details><summary></summary><p></p></details>').join('');
+  [...$('faq').children].forEach((d,i)=>{d.firstChild.textContent=faq[i][0];d.lastChild.textContent=faq[i][1];d.open=open.length?!!open[i]:i===0});
+  drawChart('chart',rtab);
+  $('how').textContent='How we calculate: international spot price ÷ 31.1035 × USD/INR × (1 + import duty '+Math.round((S.duty.gold||0)*1000)/10+'% for gold) + our margin and charges. USD/INR updates once an hour.';
+}
+const chartAt={};
+async function drawChart(box,m){const k=box+m;if(chartAt[k]&&Date.now()-chartAt[k]<120000)return;chartAt[k]=Date.now();
+  try{const h=await api('/api/history?metal='+m+'&hours=24'),P=h.points,el=$(box);if(!el)return;
+   if(P.length<2){el.innerHTML='<p class="note">The 24-hour chart will appear after the server has saved a few hours of rates.</p>';return}
+   const x0=P[0][0],x1=P[P.length-1][0],ys=P.map(p=>p[1]),y0=Math.min(...ys),y1=Math.max(...ys),W=600,H=140,k2=m==='silver'?1000:10;
+   const pts=P.map(p=>((p[0]-x0)/(x1-x0||1)*W).toFixed(1)+','+(H-(p[1]-y0)/((y1-y0)||1)*(H-12)-6).toFixed(1)).join(' ');
+   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:140px" role="img" aria-label="24 hour rate chart"><polyline points="${pts}" fill="none" stroke="#C9962B" stroke-width="2.5"/></svg><p class="note">Last 24 hours · low ₹${G(y0*k2)}, high ₹${G(y1*k2)} ${m==='silver'?'per kg':'per 10 g'}</p>`}catch(e){}}
+
+/* ---------- sell to us ---------- */
+const PUR={gold:[[999,'24K (999)'],[995,'995'],[916,'22K (916)'],[875,'21K (875)'],[750,'18K (750)'],[585,'14K (585)']],silver:[[999,'999'],[925,'925 sterling'],[800,'800']],platinum:[[999,'999'],[950,'950']]};
+function purOpts(sel,m){if(sel.dataset.m!==m){sel.innerHTML=PUR[m].map(p=>`<option value="${p[0]}">${p[1]}</option>`).join('');sel.dataset.m=m}}
+function sellRender(){
+  const ok=live(),m=$('cm').value;purOpts($('cp'),m);
+  $('brt').innerHTML=['gold','silver','platinum'].map(mm=>PUR[mm].map(([f,l])=>`<tr><td>${cap(mm)} ${l}</td><td>${ok?'₹ '+G(buy(mm)*f/999,2):'—'}</td><td>${ok?(mm==='silver'?'₹ '+G(buy(mm)*f/999*1000)+' / kg':'₹ '+G(buy(mm)*f/999*10)+' / 10 g'):'—'}</td></tr>`).join('')).join('');
+  const w=Math.max(0,+$('cg').value||0),f=+$('cp').value||999,b=S.formula.buyback||{},melt=$('cc').value==='scrap'?(+(b[m]||{}).meltLossPct||0):0,fee=w>0?(+b.testingFee||0):0;
+  if(!ok){$('co').textContent='—';$('cn').innerHTML='Rate unavailable right now.';return}
+  const gross=buy(m)*w*f/999,loss=gross*melt/100,net=Math.max(0,gross-loss-fee);
+  $('co').textContent='₹ '+IN(net);
+  $('cn').innerHTML=[['Value at our buying rate',gross,1],['Melting loss ('+melt+'%)',-loss,loss],['Testing fee',-fee,fee]].filter(r=>r[2]).map(r=>`<div><span>${r[0]}</span><span>${r[1]<0?'−':''} ₹ ${IN(Math.abs(r[1]))}</span></div>`).join('');
+}
+['cm','cp','cg','cc'].forEach(i=>$(i).addEventListener('input',sellRender));
+
+/* ---------- calculators ---------- */
+function pcalc(){const o=$('pc_out');if(!o)return;const m=$('pc_m').value;purOpts($('pc_p'),m);if(!live()){o.textContent='Rate unavailable right now.';return}
+  const w=Math.max(0,+$('pc_g').value||0),f=+$('pc_p').value||999,ex=sell(m)*w*f/999,g=gst(),bb=buy(m)*w*f/999;
+  o.innerHTML=`<div><span>Price before GST</span><span>₹ ${IN(ex)}</span></div><div><span>GST (${Math.round(g*1000)/10}%)</span><span>₹ ${IN(ex*g)}</span></div><div><b>You pay</b><b>₹ ${IN(ex*(1+g))}</b></div><div><span>We would buy it back at</span><span>₹ ${IN(bb)}</span></div>`}
+['pc_m','pc_p','pc_g'].forEach(i=>$(i).addEventListener('input',pcalc));
+function jcalc(){const o=$('j_out');if(!live()){o.textContent='Rate unavailable right now.';return}
+  const w=+$('j_w').value||0,f={24:1,22:.916,18:.75,14:.585}[$('j_k').value],wp=+$('j_wa').value||0,mv=+$('j_mv').value||0,mg=+$('j_mg').value||0,
+   gv=w*sell('gold')*f,wv=gv*wp/100,mk=$('j_mt').value==='g'?w*mv:(gv+wv)*mv/100,t1=(gv+wv)*gst(),t2=mk*mg/100,tot=gv+wv+mk+t1+t2,L=[['Gold value',gv],['Wastage',wv],['Making charge',mk],['GST on gold',t1],['GST on making',t2]];
+  o.innerHTML=L.map(([a,b])=>`<div><span>${a}</span><span>₹ ${IN(b)}</span></div>`).join('')+`<div style="border-top:1px solid var(--ln);margin-top:6px;padding-top:6px"><b>Total</b><b>₹ ${IN(tot)}</b></div>`}
+['j_w','j_k','j_wa','j_mt','j_mv','j_mg'].forEach(i=>$(i).addEventListener('input',jcalc));
+function ucalc(){const g=(+$('u_v').value||0)*(+$('u_u').value),U=[['Gram',1],['Kilogram',1000],['Tola',11.6638],['Troy ounce',31.1035],['Masha',.97198]];$('u_out').innerHTML=U.map(([n,f])=>`<div><span>${n}</span><b>${G(g/f,4)}</b></div>`).join('')}
+['u_v','u_u'].forEach(i=>$(i).addEventListener('input',ucalc));ucalc();
+function plan(){const o=$('pl_out');if(!live()){o.textContent='Rate unavailable right now.';return}
+  const m=$('pl_m').value,a=+$('pl_a').value||0,n=Math.max(1,parseInt($('pl_n').value,10)||1),pg=sell(m)*(1+gst()),g1=a/pg,tot=g1*n;
+  o.innerHTML=`<div><span>Rate today (with GST)</span><span>₹ ${G(pg,2)} / g</span></div><div><span>You buy each month</span><span>${G(g1,3)} g</span></div><div><b>After ${n} months (at today’s rate)</b><b>${G(tot,2)} g</b></div><div><span>Total you invest</span><span>₹ ${IN(a*n)}</span></div><div><span>If the average rate is 10% higher</span><span>${G(tot/1.1,2)} g</span></div><div><span>If the average rate is 10% lower</span><span>${G(tot/.9,2)} g</span></div>`}
+['pl_m','pl_a','pl_n'].forEach(i=>$(i).addEventListener('input',plan));
+
+/* ---------- order dialog ---------- */
+let qEnd=0,qTimer=null;const qMin=()=>(+S.settings.quoteValid||10)*60000;
+function odRefresh(){if(!cur)return;const q=Math.max(1,parseInt($('oq').value,10)||1),u=price(cur)*(1+gst());$('odp').textContent='Price ₹ '+IN(u)+' each including GST · total ₹ '+IN(u*q)+'. Final price is confirmed by us.';
+  const pan=+S.settings.panAbove;$('opan').textContent=pan&&u*q>=pan?'For a purchase of ₹'+IN(pan)+' or more, PAN is required.':''}
+function openOrder(id){cur=S.products.find(p=>p.id===id);if(!cur||!canPrice(cur))return;fillStates();$('os').value=stateName;$('odt').textContent=cur.name;qEnd=Date.now()+qMin();odRefresh();$('od').showModal();clearInterval(qTimer);
+  const tick=async()=>{let left=qEnd-Date.now();if(left<=0){try{await loadRates()}catch(e){}qEnd=Date.now()+qMin();left=qMin();odRefresh()}const s=Math.ceil(left/1000);$('otm').textContent='Price valid for '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+', then it refreshes'};tick();qTimer=setInterval(tick,1000)}
+$('od').addEventListener('close',()=>clearInterval(qTimer));$('oq').addEventListener('input',odRefresh);$('ox').onclick=()=>$('od').close();
+$('of').addEventListener('submit',async e=>{
+  e.preventDefault();if(!cur||!canPrice(cur))return;
+  const q=Math.max(1,parseInt($('oq').value,10)||1),u=price(cur)*(1+gst()),tm=new Date().toLocaleTimeString('en-IN'),v={name:$('on').value,city:$('oc').value,phone:$('op').value,state:$('os').value},wa=window.open('','_blank');
+  let id='';try{const r=await api('/api/enquiry',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},dealerHdr()),body:JSON.stringify({productId:cur.id,qty:q,...v})});id=r.id}catch(x){if(wa)wa.close();toast(x.message||'Could not place the order. Please try again.');return}
+  const msg=`Hello ${S.settings.name}, I want to order:\n${q} x ${cur.name}\nPrice shown at ${tm}: ₹${IN(u)} each incl. GST, total ₹${IN(u*q)}\nOrder ID: ${id}\nName: ${v.name}\nCity: ${v.city}, ${v.state}\nMobile: ${v.phone}\nPlease confirm price, KYC and delivery.`,url='https://wa.me/'+S.settings.whatsapp+'?text='+encodeURIComponent(msg);
+  if(wa)wa.location.href=url;else location.href=url;
+  $('od').close();toast('Order request saved. Your order ID is '+id+'. You can track it on the Track order page.',9000);
+});
+$('pdp').addEventListener('click',e=>{const b=e.target.closest('#pbuy');if(b&&curPid){$('oq')&&0;openOrder(curPid);const q=parseInt(($('pq')||{}).value,10)||1;$('oq').value=q;odRefresh()}
+  const t=e.target.closest('[data-im]');if(t){const im=$('pimg');if(im)im.src='/uploads/'+t.dataset.im;document.querySelectorAll('#pdp .pthumbs button').forEach(x=>x.setAttribute('aria-pressed',x===t))}});
+$('pdp').addEventListener('input',e=>{if(e.target.id==='pq'){/* price shown is per piece */}});
+
+/* ---------- info, about, contact ---------- */
+function info(){
+  const s=S.settings;document.title=s.name+' | Live Gold, Silver & Platinum Rates';$('brand').textContent=s.name;
+  dealerBar();if(s.banner&&!sessionStorage.getItem('dnm')){const b=$('setup');b.hidden=false;b.textContent=s.banner}
+  const f=$('fab');if(s.whatsapp){f.hidden=false;f.href='https://wa.me/'+s.whatsapp+'?text='+encodeURIComponent('Hello '+s.name)}else f.hidden=true;
+  if(s.whatsapp)$('sellbtn').href='https://wa.me/'+s.whatsapp+'?text='+encodeURIComponent('Hello '+s.name+', I want to sell my gold/silver/platinum.');
+  $('fl').textContent='© '+new Date().getFullYear()+' '+s.name+(s.gstin?' · GSTIN '+s.gstin:'');
+  aboutRender();contactRender();
+}
+function aboutRender(){const s=S.settings,paras=(s.about||'').split(/\n{2,}/).map(x=>x.trim()).filter(Boolean),box=$('ab_story');box.innerHTML='';
+  (paras.length?paras:[s.name+' sells gold, silver and platinum coins and bars at prices linked to the live market, and buys them back at a published buy-back rate. Every price on this site shows how it is built, so you always know what you are paying for.']).forEach(t=>{const p=document.createElement('p');p.textContent=t;box.appendChild(p)});
+  $('ab_mission').textContent=s.mission||'To make buying and selling gold, silver and platinum simple, transparent and fair.';
+  $('ab_year').hidden=!s.founded;$('ab_year').textContent=s.founded?'Since '+s.founded:'';
+  $('ab_calc').textContent='We start from the international price, convert it to rupees and add India’s import duty ('+Math.round((S.duty.gold||0)*1000)/10+'% on gold). Our margin and any charges are added on top, and GST is shown separately. Open the home page to see this split for each metal.'}
+function contactRender(){const s=S.settings,c=$('ccards'),I=[];
+  if(s.whatsapp)I.push(['✆','WhatsApp',`<a class="btn g" href="https://wa.me/${esc(s.whatsapp)}" target="_blank" rel="noopener">Chat on WhatsApp</a>`]);
+  if(s.phoneShow)I.push(['☎','Call us',`<a class="btn d" href="tel:${esc(s.phoneShow.replace(/[^+\d]/g,''))}">${esc(s.phoneShow)}</a>`]);
+  if(s.email)I.push(['✉','Email',`<a href="mailto:${esc(s.email)}" style="color:var(--brass)">${esc(s.email)}</a>`]);
+  if(s.address){const mu=safeUrl(s.mapsUrl)||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.address);I.push(['⌖','Visit us',`${esc(s.address)}<br><a href="${esc(mu)}" target="_blank" rel="noopener" style="color:var(--brass)">Open in Maps →</a>`])}
+  if(s.hours)I.push(['◷','Opening hours',esc(s.hours)]);
+  const ids=[s.gstin&&'GSTIN: '+s.gstin,s.cin&&'CIN: '+s.cin].filter(Boolean);if(ids.length)I.push(['▣','Registration',ids.map(esc).join('<br>')]);
+  if(!I.length)I.push(['i','Contact details','Please use the message form below. Our phone and address will appear here soon.']);
+  c.innerHTML=I.map(x=>`<div class="card"><i>${x[0]}</i><h3>${x[1]}</h3><div>${x[2]}</div></div>`).join('');
+  $('csoc').innerHTML=[['Instagram',s.instagram],['Facebook',s.facebook],['YouTube',s.youtube]].filter(x=>safeUrl(x[1])).map(x=>`<a href="${esc(safeUrl(x[1]))}" target="_blank" rel="noopener">${x[0]}</a>`).join('')}
+$('cf_go').onclick=async()=>{const m=$('cf_m');try{await api('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('cf_name').value,phone:$('cf_phone').value,email:$('cf_email').value,message:$('cf_msg').value})});m.textContent='Thank you. We have received your message.';$('cf_msg').value=''}catch(e){m.textContent=e.message||'Could not send. Please try again.'}};
+
+/* ---------- dealer ---------- */
+function dealerBar(){const n=sessionStorage.getItem('dnm'),b=$('setup');if(n){b.hidden=false;b.textContent='Dealer rates active: '+n+'. Tap here to log out.';b.style.cursor='pointer';b.onclick=dealerOut}else{b.onclick=null;b.style.cursor='';if(!(S.settings&&S.settings.banner))b.hidden=true;else{b.textContent=S.settings.banner}}}
+function dealerOut(){sessionStorage.removeItem('dtk');sessionStorage.removeItem('dnm');dealerBar();loadRates();dealerPage()}
+const DPUB=`<div class="dz2"><div class="card"><h3>Dealer login</h3><p class="note" style="margin-bottom:12px">Enter the dealer code we gave you.</p><label>Dealer code<input id="dl_code" autocomplete="off" style="text-transform:uppercase"></label><button class="btn g" id="dl_go" type="button">Login</button><p class="note" id="dl_msg" role="alert" style="margin-top:8px"></p></div>
+ <div class="card"><h3>Why become a dealer?</h3><ul class="perk"><li>Special dealer rates on every product</li><li>Download a live price list as PDF</li><li>See all your orders in one place</li><li>Priority support on WhatsApp</li></ul></div>
+ <div class="card"><h3>Apply to become a dealer</h3><div class="cform"><label>Your name<input id="da_name" maxlength="80"></label><label>Firm / shop name<input id="da_firm" maxlength="100"></label><label>Mobile number<input id="da_phone" inputmode="tel"></label><label>City<input id="da_city" maxlength="80"></label><label>GSTIN (optional)<input id="da_gst" maxlength="20"></label><label>Note (optional)<input id="da_note" maxlength="300"></label>
+ <button class="btn d" id="da_go" type="button">Send application</button><p class="note" id="da_msg" role="status"></p></div></div></div>`;
+async function dealerPage(){const box=$('dz');if(!box)return;if(!sessionStorage.getItem('dtk')){box.innerHTML=DPUB;return}
+  box.innerHTML='<p class="note">Loading…</p>';
+  try{const me=await api('/api/dealer/me',{headers:dealerHdr()}),od=await api('/api/dealer/orders',{headers:dealerHdr()});
+   box.innerHTML=`<div class="card"><h2 style="font-size:28px">Welcome, ${esc(me.name)}</h2><p class="note">Your dealer rates are active on the whole site.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><a class="btn g" href="#shop">Shop with dealer rates</a><button class="btn d" id="dl_pdf" type="button">⬇ Download price list (PDF)</button><button class="btn o2" id="dl_out" type="button" style="border:1px solid var(--ln);background:none;color:var(--ink)">Log out</button></div></div>
+    <h3 style="margin:22px 0 10px">Your rates today</h3><div class="tick" id="drt" style="margin-top:0"></div>
+    <h3 style="margin:22px 0 10px">Your orders</h3><div class="sc"><table><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Total</th><th>Status</th><th>Order ID</th></tr></thead><tbody>${od.orders.map(o=>`<tr><td>${new Date(o.ts).toLocaleDateString('en-IN')}</td><td>${esc(o.product)}</td><td>${esc(o.qty)}</td><td>₹ ${IN(o.total)}</td><td>${esc(o.status)}</td><td><code>${esc(o.id)}</code></td></tr>`).join('')||'<tr><td colspan="6">No orders yet.</td></tr>'}</tbody></table></div>`;dealerRates()}
+  catch(e){sessionStorage.removeItem('dtk');sessionStorage.removeItem('dnm');dealerBar();box.innerHTML=DPUB}}
+function dealerRates(){const el=$('drt');if(!el)return;const ok=live();el.innerHTML=['gold','silver','platinum'].map(m=>`<div class="tk" style="background:var(--sf);border-color:var(--ln)"><small style="color:var(--mut)">${nm[m]} per ${unit[m]}</small><b>${ok?'₹ '+IN(sell(m)*per[m]):'—'}</b><span style="color:var(--mut)">${ok?'We buy at ₹ '+IN(buy(m)*per[m]):''}</span></div>`).join('')}
+document.addEventListener('click',async e=>{const t=e.target;
+  if(t.id==='dl_go'){const m=$('dl_msg');try{const r=await api('/api/dealer/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('dl_code').value})});sessionStorage.setItem('dtk',r.token);sessionStorage.setItem('dnm',r.name);dealerBar();await loadRates();dealerPage()}catch(x){m.textContent='Wrong dealer code.'}}
+  if(t.id==='da_go'){const m=$('da_msg');try{await api('/api/dealer/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('da_name').value,firm:$('da_firm').value,phone:$('da_phone').value,city:$('da_city').value,gstin:$('da_gst').value,note:$('da_note').value})});m.textContent='Thank you. We have received your application and will contact you.'}catch(x){m.textContent=x.message||'Could not send.'}}
+  if(t.id==='dl_out')dealerOut();
+  if(t.id==='dl_pdf'){try{const r=await fetch('/api/dealer/pricelist.pdf',{headers:dealerHdr()});if(!r.ok)throw 0;const b=await r.blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dealer-price-list.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6000)}catch(x){toast('Could not download the price list. Please try again.')}}});
+
+/* ---------- home widgets ---------- */
+function homeRender(){
+  const ok=live();
+  const it=['gold','silver','platinum'].map(m=>`<span><b>${nm[m]}</b> ${ok?'₹ '+IN(sell(m)*per[m])+' / '+unit[m]:'—'} ${chgTxt(m)}</span>`).join('');$('mt').innerHTML=it+it+it+it;
+  [['gold','bar',10],['silver','coin',20],['platinum','bar',10]].forEach(([m,t,w])=>{const e=$('cc_'+m);if(e)e.textContent=ok?'₹ '+IN(sell(m)*per[m])+' / '+unit[m]:'—';const a=$('ca_'+m);if(a&&!a.firstChild)a.innerHTML=art(m,t,w)});
+  const hs=$('hs_s');if(hs&&hs.value!==stateName&&hs.options.length)hs.value=stateName;
+  if(ok&&hs&&hs.value){const g24=sell('gold')+adjG(hs.value)/10;$('hs_out').innerHTML=`<div><span>24K / 10 g</span><b>₹ ${IN(g24*10)}</b></div><div><span>22K / 10 g</span><span>₹ ${IN(g24*10*.916)}</span></div><div><span>18K / 10 g</span><span>₹ ${IN(g24*10*.75)}</span></div>`}else if($('hs_out'))$('hs_out').textContent=ok?'':'Rate unavailable right now.';
+  $('bd_tabs').innerHTML=['gold','silver','platinum'].map(m=>`<button type="button" data-bd="${m}" aria-pressed="${m===bdM}">${cap(m)}</button>`).join('');breakdown();
+  $('glance').innerHTML=ok?`<div class="gl"><span>Gold vs silver</span><b>1 g gold = ${G(R.gold.ref/R.silver.ref,1)} g silver</b></div><div class="gl"><span>Gold today</span><b>${chgTxt('gold')||'—'}</b></div><div class="gl"><span>Silver today</span><b>${chgTxt('silver')||'—'}</b></div><div class="gl"><span>International market</span><b>${R.market&&R.market.open?'Open':'Closed (weekend)'}</b></div>`:'<p class="note">Rate unavailable right now.</p>';
+  drawChart('hchart','gold');
+}
+function breakdown(){const box=$('bd');if(!live()){box.innerHTML='<p class="note">Rate unavailable right now.</p>';return}
+  const m=bdM,mult=per[m],Pt=R.parts[m],seg=[];
+  if(Pt.intl!=null){seg.push(['International rate',Pt.intl*mult,'#3B5BDB']);seg.push(['Import duty',Pt.duty*mult,'#7048E8'])}else seg.push(['Base rate (set by us)',R[m].ref*mult,'#3B5BDB']);
+  const cols=['#C9962B','#E67700','#2F9E44','#0CA678'];Pt.lines.forEach((l,i)=>seg.push([l.label,l.amt*mult,cols[i%4]]));
+  const sub=sell(m)*mult,g=sub*gst();seg.push(['GST ('+Math.round(gst()*1000)/10+'%)',g,'#868E96']);const tot=sub+g;
+  box.innerHTML=`<div class="bdbar">${seg.filter(s=>s[1]>.005).map(s=>`<span style="width:${s[1]/tot*100}%;background:${s[2]}" title="${esc(s[0])}"></span>`).join('')}</div><table class="bdt">${seg.map(s=>`<tr><td><i style="background:${s[2]}"></i>${esc(s[0])}</td><td>${s[1]<0?'−':''} ₹ ${G(Math.abs(s[1]),2)}</td></tr>`).join('')}<tr><th>You pay for ${nm[m]} ${unit[m]}</th><th>₹ ${G(tot,2)}</th></tr></table>`}
+$('hs_s').addEventListener('change',e=>setState(e.target.value));
+
+/* ---------- decorated coin ---------- */
+function coinSvg(back){
+  const rad=(d)=>d*Math.PI/180,pt=(r,d)=>[(100+r*Math.cos(rad(d))).toFixed(1),(100+r*Math.sin(rad(d))).toFixed(1)];
+  const leaf=(th,r,sz)=>{const [x,y]=pt(r,th);return `<ellipse cx="${x}" cy="${y}" rx="${sz*.42}" ry="${sz}" transform="rotate(${th+90} ${x} ${y})"/>`};
+  let wreath='';for(let k=0;k<10;k++){const th=96+k*15.5;wreath+=leaf(th,47,8.5)+leaf(180-th,47,8.5)}
+  let berries='';for(let k=0;k<5;k++){const th=104+k*30;const a=pt(40,th),b=pt(40,180-th);berries+=`<circle cx="${a[0]}" cy="${a[1]}" r="1.9"/><circle cx="${b[0]}" cy="${b[1]}" r="1.9"/>`}
+  let ticks='';for(let i=0;i<120;i++){const a=pt(93,i*3),b=pt(98.4,i*3);ticks+=`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`}
+  let rays='';for(let i=0;i<72;i++){const a=pt(25,i*5),b=pt(i%2?58:64,i*5);rays+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#7A5410" stroke-opacity="${i%2?.16:.28}" stroke-width="${i%2?.8:1.3}"/>`}
+  const star=(x,y,s)=>`<path d="M${x} ${y-s}l${s*.3} ${s*.68} ${s*.72}.08-${s*.54} ${s*.48}.16 ${s*.72}-${s*.64}-${s*.38}-${s*.64} ${s*.38}.16-${s*.72}-${s*.54}-${s*.48} ${s*.72}-.08z"/>`;
+  const defs=back?'':`<defs><radialGradient id="cgF" cx=".3" cy=".24" r=".98"><stop offset="0" stop-color="#FFF8D6"/><stop offset=".3" stop-color="#F6D26E"/><stop offset=".62" stop-color="#D2A233"/><stop offset="1" stop-color="#8A6212"/></radialGradient>
+   <linearGradient id="cgR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3C0"/><stop offset=".45" stop-color="#C9962B"/><stop offset="1" stop-color="#6A4A0C"/></linearGradient>
+   <linearGradient id="cgR2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C0"/><stop offset=".5" stop-color="#B98720"/><stop offset="1" stop-color="#7A5410"/></linearGradient>
+   <path id="cpT" d="M 27 100 A 73 73 0 0 1 173 100"/><path id="cpB" d="M 17 100 A 83 83 0 0 0 183 100"/></defs>`;
+  const id=back?'cEmB':'cEmF';
+  const arc=`font-family="Georgia,serif" font-weight="700" font-size="12.5" letter-spacing="3.4"`;
+  const body=back
+   ?`<text ${arc}><textPath href="#cpT" xlink:href="#cpT" startOffset="50%" text-anchor="middle">HONEST WEIGHT</textPath></text><text ${arc}><textPath href="#cpB" xlink:href="#cpB" startOffset="50%" text-anchor="middle">HONEST PRICE</textPath></text>
+     <text x="100" y="86" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" letter-spacing="5">PURE</text><text x="100" y="124" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="35">999.9</text><text x="100" y="143" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="12" letter-spacing="5">TRUST</text>${star(34,102,5)}${star(166,102,5)}`
+   :`<text ${arc}><textPath href="#cpT" xlink:href="#cpT" startOffset="50%" text-anchor="middle">SAHKAR BULLION</textPath></text><text ${arc}><textPath href="#cpB" xlink:href="#cpB" startOffset="50%" text-anchor="middle">FINE GOLD · 999.9</textPath></text>
+     <g>${wreath}</g><g>${berries}</g><text x="100" y="124" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="76">S</text>${star(34,102,5)}${star(166,102,5)}`;
+  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">${defs}
+  <circle cx="100" cy="100" r="99.5" fill="url(#cgR)"/><path d="${ticks}" stroke="#6A4A0C" stroke-opacity=".75" stroke-width=".9" fill="none"/><circle cx="100" cy="100" r="92" fill="url(#cgR2)"/>
+  <circle cx="100" cy="100" r="90" fill="none" stroke="#FFF3C0" stroke-opacity=".9" stroke-width="2.4" stroke-dasharray="1.2 3.6" stroke-linecap="round"/>
+  <circle cx="100" cy="100" r="86" fill="url(#cgF)" stroke="#7A5410" stroke-width="1.2"/><circle cx="100" cy="100" r="83.5" fill="none" stroke="#FFF3C0" stroke-opacity=".55"/>
+  ${back?'':rays}${back?rays:''}<circle cx="100" cy="100" r="65" fill="none" stroke="#8A6212" stroke-opacity=".85" stroke-width="1.3"/><circle cx="100" cy="100" r="62.5" fill="none" stroke="#FFF3C0" stroke-opacity=".7" stroke-width=".9"/>
+  <defs><g id="${id}" fill="currentColor">${body}</g></defs>
+  <use href="#${id}" xlink:href="#${id}" x="1.3" y="1.5" color="#5B3C06" opacity=".85"/><use href="#${id}" xlink:href="#${id}" x="-.9" y="-1" color="#FFF4C8" opacity=".95"/><use href="#${id}" xlink:href="#${id}" color="#C8962A"/></svg>`}
+
+
+function buildCoin(){$('cface').innerHTML=coinSvg(false);$('cback').innerHTML=coinSvg(true);
+  const sp=$('cspin'),back=$('cback');for(let i=0;i<12;i++){const d=document.createElement('div');d.className='ed';d.style.transform='translateZ('+(-5.5+i)+'px)';sp.insertBefore(d,back)}}
+buildCoin();
+const stg=$('stage'),coin=$('coin');
+stg.addEventListener('pointermove',e=>{const r=stg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;coin.style.transform='rotateX('+(-y*34)+'deg) rotateY('+(x*34)+'deg)';stg.style.setProperty('--mx',(50+x*90)+'%');stg.style.setProperty('--my',(50+y*90)+'%')});
+stg.addEventListener('pointerleave',()=>{coin.style.transform=''});
+
+/* ---------- alerts, sell request, tracking ---------- */
+$('al_go').onclick=async()=>{const m=$('al_m2');try{await api('/api/alert',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({metal:$('al_m').value,dir:$('al_d').value,target:$('al_t').value,name:$('al_n').value,phone:$('al_p').value})});m.textContent='Alert set. We will contact you when the rate reaches your target.'}catch(e){m.textContent='Please fill metal, target price and a valid mobile number.'}};
+$('sr_go').onclick=async()=>{const m=$('sr_msg'),fd=new FormData();[['metal','sr_m'],['weight','sr_w'],['purity','sr_pu'],['name','sr_n'],['phone','sr_p'],['city','sr_c'],['note','sr_no']].forEach(([k,i])=>fd.append(k,$(i).value));const f=$('sr_f').files[0];
+  if(f){if(f.size>3*1024*1024){m.textContent='Photo is larger than 3 MB.';return}fd.append('photo',f)}
+  try{const r=await fetch('/api/sell-request',{method:'POST',body:fd}),b=await r.json();m.textContent=r.ok?'Request sent. We will call you soon.':(b.error||'Could not send')}catch(e){m.textContent='Could not send. Please try again.'}};
+$('t_go').onclick=async()=>{const o=$('t_out');o.textContent='Checking…';
+  try{const r=await api('/api/track?id='+encodeURIComponent($('t_id').value)+'&phone='+encodeURIComponent($('t_ph').value));
+   o.innerHTML='<p><b></b><br><span class="note"></span></p><ul class="tl2"></ul>';o.querySelector('b').textContent=r.product+' × '+r.qty;o.querySelector('.note').textContent='Total ₹ '+IN(r.total)+' · Status: '+r.status;
+   const ul=o.querySelector('ul');(r.updates||[]).forEach(u=>{const li=document.createElement('li');li.textContent=u.status+' · '+new Date(u.ts).toLocaleString('en-IN');ul.appendChild(li)})}
+  catch(e){o.textContent='Order not found. Please check the ID and mobile number.'}};
+
+/* ---------- clicks ---------- */
+document.addEventListener('click',e=>{const t=e.target;
+  let b=t.closest('button[data-m]');if(b){cat=b.dataset.m;shop()}
+  b=t.closest('button[data-r]');if(b){rtab=b.dataset.r;rates()}
+  b=t.closest('button[data-bd]');if(b){bdM=b.dataset.bd;homeRender()}
+  b=t.closest('button[data-state]');if(b){setState(b.dataset.state);$('ptl').scrollIntoView({behavior:'smooth',block:'center'})}
+  b=t.closest('button[data-id]');if(b){openOrder(b.dataset.id);return}
+  b=t.closest('a[data-cat]');if(b){cat=b.dataset.cat;shop()}
+  const c=t.closest('.pc[data-go]');if(c&&!t.closest('a,button'))location.hash='#p-'+c.dataset.go});
+$('city').addEventListener('change',e=>setState(e.target.value));$('st_q').addEventListener('input',rates);
+
+/* ---------- language ---------- */
+const I18={hi:{'Home':'होम','Live rates':'लाइव रेट','Coins & bars':'सिक्के और बार','Sell to us':'हमें बेचें','About':'हमारे बारे में','Contact':'संपर्क','Policies':'नीतियाँ','Calculators':'कैलकुलेटर','Track order':'ऑर्डर ट्रैक करें',
+'Live gold, silver and platinum rates. Order directly.':'लाइव सोना, चाँदी और प्लैटिनम रेट। सीधे ऑर्डर करें।','Buy coins and bars':'सिक्के और बार खरीदें','See today’s rate in rupees, pick a coin or bar, and send your order on WhatsApp. Prices on this site update every few seconds from live market data.':'आज का रेट रुपये में देखें, सिक्का या बार चुनें और अपना ऑर्डर WhatsApp पर भेजें। इस साइट के दाम लाइव मार्केट डेटा से हर कुछ सेकंड में अपडेट होते हैं।',
+'How it works':'यह कैसे काम करता है','Check the live rate':'लाइव रेट देखें','Choose your product':'अपना प्रोडक्ट चुनें','Send your order':'अपना ऑर्डर भेजें','What we offer':'हम क्या देते हैं','Gold':'सोना','Silver':'चाँदी','Platinum':'प्लैटिनम','Buy-back':'बाय-बैक (वापस खरीद)',
+'Featured products':'चुनिंदा प्रोडक्ट','See all products':'सभी प्रोडक्ट देखें','Gold, silver and platinum price in India, in rupees.':'भारत में सोना, चाँदी और प्लैटिनम का भाव, रुपये में।','State / UT':'राज्य / केंद्र शासित प्रदेश','Get your answers':'आपके सवालों के जवाब','Gold rates today in every state and UT (excluding GST)':'आज हर राज्य में सोने का भाव (GST के बिना)',
+'Coins and bars':'सिक्के और बार','Order':'ऑर्डर','Out of stock':'स्टॉक खत्म','Quantity':'मात्रा','Your name':'आपका नाम','Mobile number':'मोबाइल नंबर','City':'शहर','Send on WhatsApp':'WhatsApp पर भेजें','Cancel':'रद्द करें','Metal':'धातु','Weight (grams)':'वज़न (ग्राम)','Contact us to sell':'बेचने के लिए संपर्क करें','Contact us':'संपर्क करें','Rate alert':'रेट अलर्ट','Set alert':'अलर्ट लगाएँ','Track your order':'अपना ऑर्डर ट्रैक करें','Track':'ट्रैक करें','Order ID':'ऑर्डर आईडी','Send us a sell request':'हमें बेचने की रिक्वेस्ट भेजें','Send request':'रिक्वेस्ट भेजें','Weight converter':'वज़न कन्वर्टर','Jewellery price calculator':'ज्वेलरी प्राइस कैलकुलेटर','Dealer login':'डीलर लॉगिन','Login':'लॉगिन','Shop by metal':'धातु के हिसाब से खरीदें','Why Sahkar':'सहकार क्यों','Quick tools':'झटपट टूल','Quick price check':'झटपट कीमत जाँच','Rate in your state':'आपके राज्य का रेट','Frequently asked questions':'अक्सर पूछे जाने वाले सवाल','Live rates ':'लाइव रेट'},
+gu:{'Home':'હોમ','Live rates':'લાઇવ રેટ','Coins & bars':'સિક્કા અને બાર','Sell to us':'અમને વેચો','About':'અમારા વિશે','Contact':'સંપર્ક','Policies':'નીતિઓ','Calculators':'કેલ્ક્યુલેટર','Track order':'ઓર્ડર ટ્રેક કરો',
+'Live gold, silver and platinum rates. Order directly.':'લાઇવ સોનું, ચાંદી અને પ્લેટિનમ રેટ. સીધો ઓર્ડર કરો.','Buy coins and bars':'સિક્કા અને બાર ખરીદો','See today’s rate in rupees, pick a coin or bar, and send your order on WhatsApp. Prices on this site update every few seconds from live market data.':'આજનો રેટ રૂપિયામાં જુઓ, સિક્કો કે બાર પસંદ કરો અને તમારો ઓર્ડર WhatsApp પર મોકલો. આ સાઇટના ભાવ લાઇવ માર્કેટ ડેટાથી થોડી સેકન્ડે અપડેટ થાય છે.',
+'How it works':'આ કેવી રીતે કામ કરે છે','Check the live rate':'લાઇવ રેટ જુઓ','Choose your product':'તમારી પ્રોડક્ટ પસંદ કરો','Send your order':'તમારો ઓર્ડર મોકલો','What we offer':'અમે શું આપીએ છીએ','Gold':'સોનું','Silver':'ચાંદી','Platinum':'પ્લેટિનમ','Buy-back':'બાય-બેક',
+'Featured products':'પસંદ કરેલી પ્રોડક્ટ','See all products':'બધી પ્રોડક્ટ જુઓ','Gold, silver and platinum price in India, in rupees.':'ભારતમાં સોના, ચાંદી અને પ્લેટિનમનો ભાવ, રૂપિયામાં.','State / UT':'રાજ્ય / કેન્દ્રશાસિત પ્રદેશ','Get your answers':'તમારા સવાલોના જવાબ','Gold rates today in every state and UT (excluding GST)':'આજે દરેક રાજ્યમાં સોનાનો ભાવ (GST વગર)',
+'Coins and bars':'સિક્કા અને બાર','Order':'ઓર્ડર','Out of stock':'સ્ટોક ખતમ','Quantity':'જથ્થો','Your name':'તમારું નામ','Mobile number':'મોબાઇલ નંબર','City':'શહેર','Send on WhatsApp':'WhatsApp પર મોકલો','Cancel':'રદ કરો','Metal':'ધાતુ','Weight (grams)':'વજન (ગ્રામ)','Contact us to sell':'વેચવા માટે સંપર્ક કરો','Contact us':'સંપર્ક કરો','Rate alert':'રેટ એલર્ટ','Set alert':'એલર્ટ મૂકો','Track your order':'તમારો ઓર્ડર ટ્રેક કરો','Track':'ટ્રેક કરો','Order ID':'ઓર્ડર આઈડી','Send us a sell request':'અમને વેચવાની રિક્વેસ્ટ મોકલો','Send request':'રિક્વેસ્ટ મોકલો','Weight converter':'વજન કન્વર્ટર','Jewellery price calculator':'જ્વેલરી પ્રાઇસ કેલ્ક્યુલેટર','Dealer login':'ડીલર લૉગિન','Login':'લૉગિન','Shop by metal':'ધાતુ પ્રમાણે ખરીદો','Why Sahkar':'સહકાર કેમ','Quick tools':'ઝડપી ટૂલ','Quick price check':'ઝડપી કિંમત તપાસ','Rate in your state':'તમારા રાજ્યનો રેટ','Frequently asked questions':'વારંવાર પૂછાતા પ્રશ્નો'}};
+Object.assign(I18.hi,{'Dealers':'डीलर','Calculators':'कैलकुलेटर','Details':'विवरण','Home':'होम','Market today':'आज का बाज़ार','Dealer zone':'डीलर ज़ोन','Price calculator':'प्राइस कैलकुलेटर','Jewellery calculator':'ज्वेलरी कैलकुलेटर','Weight converter':'वज़न कन्वर्टर','Gold savings planner':'सोना बचत प्लानर','About us':'हमारे बारे में','Contact us':'संपर्क करें','Send message':'संदेश भेजें','Today’s buying rates':'आज के खरीद भाव','Estimate your payout':'अपनी रकम का अनुमान'});
+Object.assign(I18.gu,{'Dealers':'ડીલર','Calculators':'કેલ્ક્યુલેટર','Details':'વિગત','Market today':'આજનું બજાર','Dealer zone':'ડીલર ઝોન','Price calculator':'પ્રાઇસ કેલ્ક્યુલેટર','Jewellery calculator':'જ્વેલરી કેલ્ક્યુલેટર','Weight converter':'વજન કન્વર્ટર','Gold savings planner':'સોનું બચત પ્લાનર','About us':'અમારા વિશે','Contact us':'સંપર્ક કરો','Send message':'સંદેશ મોકલો','Today’s buying rates':'આજના ખરીદ ભાવ','Estimate your payout':'તમારી રકમનો અંદાજ'});
+let lang=localStorage.getItem('lang')||'en';const ORIG=new WeakMap();
+function trNode(n){const t=n.nodeValue;if(!t||!t.trim())return;let o=ORIG.get(n);if(o===undefined){o=t;ORIG.set(n,o)}
+  const k=o.trim(),d=I18[lang],v=d&&d[k],nv=v?o.replace(k,v):o;if(n.nodeValue!==nv)n.nodeValue=nv}
+function trAll(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let n;while(n=w.nextNode())trNode(n)}
+new MutationObserver(ms=>{ms.forEach(m=>m.addedNodes.forEach(a=>{if(a.nodeType===3)trNode(a);else if(a.nodeType===1)trAll(a)}))}).observe(document.body,{childList:true,subtree:true});
+$('lang').value=lang;$('lang').addEventListener('change',e=>{lang=e.target.value;localStorage.setItem('lang',lang);document.documentElement.lang=lang;trAll(document.body)});
+if(lang!=='en')trAll(document.body);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+
+/* ---------- routing ---------- */
+const V=['home','rates','shop','product','sell','dealer','track','about','contact','policies'];
+function route(){let h=(location.hash||'#home').slice(1),pid=null;if(h.startsWith('p-')){pid=h.slice(2);h='product'}if(!V.includes(h))h='home';
+  V.forEach(v=>$('v-'+v).classList.toggle('on',v===h));
+  const nav=h==='product'?'shop':h.startsWith('calc-')?'calc':h;
+  document.querySelectorAll('nav a').forEach(a=>{a.getAttribute('href')==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  if(pid)renderProduct(pid);else{curPid=null;if(S.settings.name)document.title=S.settings.name+' | Live Gold, Silver & Platinum Rates'}
+  if(h==='dealer')dealerPage();scrollTo(0,0)}
+addEventListener('hashchange',route);
+route();loadSite();loadRates();setInterval(loadRates,30000);setInterval(loadSite,120000);setInterval(paint,60000);
+</script>
+<script>
+addEventListener('scroll',()=>document.querySelector('header').classList.toggle('sc',scrollY>20),{passive:true});
+if('IntersectionObserver'in window){const o=new IntersectionObserver(L=>L.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}}),{threshold:.08});
+document.querySelectorAll('main .s>.w').forEach(e=>{e.classList.add('rv');o.observe(e)})}
+</script>
+</body>
+</html>
